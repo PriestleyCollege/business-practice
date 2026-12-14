@@ -1,19 +1,19 @@
 /* =====================================================================
    EXAM CONTENT: this is the ONLY file that changes for a new exam.
-   Unit 6/12 – Principles of Management · Stone Stylists Ltd
+   Unit 6/12 – Principles of Management · Rutherford Farm Park
    ===================================================================== */
 window.EXAM = {
-  id: "unit6-12-stone-stylists",            // progress is saved per id, so a new exam starts fresh
+  id: "unit6-12-rutherford-farm-park",      // progress is saved per id, so a new exam starts fresh
   title: "Business Practice",
-  subtitle: "Unit 6/12 · Principles of Management · Stone Stylists Ltd",
+  subtitle: "Unit 6/12 · Principles of Management · Rutherford Farm Park",
 
   categories: [
-    { id: "goals",  name: "Exam & Goals",                  desc: "Format, marks, audience, the three goals" },
-    { id: "figs",   name: "The Figures",                   desc: "2022–2024 numbers, margins, gaps" },
-    { id: "a1",     name: "Activity 1: Management",        desc: "James, motivation, sales targets" },
-    { id: "a2",     name: "Activity 2: HR",                desc: "Performance, training, planning" },
-    { id: "theory", name: "Theories & Terms",              desc: "Herzberg, Taylor, TNA, HR planning" },
-    { id: "recs",   name: "Recommendations & Drawbacks",   desc: "Fixes, Leeds examples, trade-offs" },
+    { id: "goals",  name: "Exam & Goals",                  desc: "Format, marks, the brief, the four goals" },
+    { id: "figs",   name: "The Figures",                   desc: "2024–2026 numbers, margins, gaps" },
+    { id: "a1",     name: "Activity 1: Management",        desc: "Daniel, decisions, mistakes, strategy" },
+    { id: "a2",     name: "Activity 2: HR",                desc: "Motivation, retention, agency staff, planning" },
+    { id: "theory", name: "Theories & Terms",              desc: "Herzberg, Maslow, leadership styles, TNA" },
+    { id: "recs",   name: "Recommendations & Drawbacks",   desc: "Fixes, the competing farm park, trade-offs" },
     { id: "tech",   name: "Exam Technique",                desc: "Structure, evidence, application" },
     { id: "fake",   name: "Spot the Fake",                 desc: "Find the tampered statement" }
   ],
@@ -22,15 +22,14 @@ window.EXAM = {
      pre/suf = prefix/suffix, dec = decimals, step = size of invented wrong answers,
      max = cap (100 for percentages), key = one of the "memorise these" figures */
   table: {
-    years: [2022, 2023, 2024],
+    years: [2024, 2025, 2026],
     rows: [
-      { id: "emp",  label: "number of employees",        vals: [80, 79, 70],                    step: 3,      },
-      { id: "abs",  label: "absenteeism",                vals: [4, 11, 16],                     suf: "%", step: 3, max: 100, key: true },
-      { id: "esat", label: "employee satisfaction",      vals: [100, 90, 72],                   suf: "%", step: 4, max: 100, key: true },
-      { id: "rev",  label: "revenue",                    vals: [2.2, 2.1, 1.5],                 pre: "£", suf: " million", dec: 1, step: 0.2, key: true },
-      { id: "prof", label: "net profit",                 vals: [240000, 207000, 123000],        pre: "£", step: 15000, key: true },
-      { id: "csat", label: "client satisfaction",        vals: [98, 90, 75],                    suf: "%", step: 4, max: 100 },
-      { id: "ret",  label: "client retention",           vals: [92, 82, 68],                    suf: "%", step: 4, max: 100, key: true }
+      { id: "turn", label: "labour turnover",        vals: [35, 52, 71],                 suf: "%", step: 4, max: 100, key: true },
+      { id: "lsat", label: "labour satisfaction",    vals: [65, 42, 23],                 suf: "%", step: 4, max: 100, key: true },
+      { id: "abs",  label: "labour absenteeism",     vals: [10, 13, 18],                 suf: "%", step: 2, max: 100, key: true },
+      { id: "rev",  label: "sales revenue",          vals: [334311, 302429, 295421],     pre: "£", step: 6000, key: true },
+      { id: "prof", label: "profit",                 vals: [32321, 26582, 15385],        pre: "£", step: 2000, key: true },
+      { id: "csat", label: "customer satisfaction",  vals: [95, 89, 70],                 suf: "%", step: 4, max: 100, key: true }
     ]
   },
 
@@ -40,165 +39,196 @@ window.EXAM = {
       ["How long is the exam?", "3 hours", ["2 hours", "90 minutes", "4 hours"], "Three hours, 88 marks, two activities.", "Longer than two hours, shorter than four.", 1],
       ["How many marks is the whole exam worth?", "88", ["44", "80", "100"], "Two activities at 44 marks each.", "Double the marks of one activity.", 1],
       ["How many marks is each activity worth?", "44", ["22", "40", "88"], "44 + 44 = 88.", "Half of the total.", 1],
-      ["What do you produce for Activity 1?", "A business report about management and leadership", ["A presentation about HR management", "An essay about retail management", "A sales spreadsheet"], "Activity 1 is a report; Activity 2 is a presentation.", "It is a written document, not slides.", 1],
-      ["What do you produce for Activity 2?", "A presentation with speaker notes about human resource management", ["A business report about management", "A one-page memo about sales", "A poster about the Leeds competitor"], "Detailed explanation goes in the speaker notes.", "It has slides and notes.", 1],
-      ["Who is the Activity 1 report ultimately for?", "Lisa Stone (via your manager)", ["James Stone", "The Leeds competitor", "Stone Stylists’ customers"], "You write it for your manager to give to Lisa.", "Think of the owner.", 2],
-      ["Who is the Activity 2 presentation for?", "Lisa", ["James", "The employees", "The Leeds salon chain"], "Present to Lisa, with speaker notes.", "The same person who receives the report.", 1],
-      ["Which of these is one of Stone Stylists’ three business goals?", "Become the number one hair salon and barbershop in Sheffield", ["Open a second salon in Leeds", "Achieve a 15% net profit margin", "Return to 80 employees"], "Goals: number one in Sheffield, 10% net profit margin, 90% client retention.", "It is about being the best in its own city.", 1],
-      ["Which of these is NOT one of the three business goals?", "Open on Sundays", ["Number one salon in Sheffield", "10% net profit margin", "90% client retention"], "Sunday opening is a possible recommendation, not a goal.", "One option is a way of reaching a goal, not a goal.", 2],
-      ["What net profit margin is Stone Stylists aiming for?", "10%", ["8.2%", "15%", "90%"], "The 2024 margin was about 8.2%, so it is missing the target.", "A round number below 15.", 1],
-      ["What client retention is Stone Stylists aiming for?", "90%", ["68%", "82%", "98%"], "2024 retention was 68%, a 22-point gap.", "Close to the 92% of 2022, but not the same.", 1],
-      ["Who did Lisa appoint as Operations Manager in 2023?", "Her son, James", ["An experienced stylist", "A manager from Leeds", "A retail consultant"], "He had no hairdressing industry experience.", "A family member.", 1],
+      ["What do you produce for Activity 1?", "A business report about management and leadership", ["A presentation about HR management", "An essay about farming", "A sales spreadsheet"], "Activity 1 is a report; Activity 2 is a presentation.", "It is a written document, not slides.", 1],
+      ["What do you produce for Activity 2?", "A presentation with speaker notes about human resource management", ["A business report about management", "A one-page memo about visitor numbers", "A poster about the competing farm park"], "Detailed explanation goes in the speaker notes.", "It has slides and notes.", 1],
+      ["In the set task brief, who are you?", "A researcher for a management consultancy company contracted by Rutherford Farm Park", ["An assistant to Daniel Smith at the farm park", "A member of the Rutherford family", "An agency worker at the farm park"], "Your line manager has asked you to help prepare for a meeting with Rutherford Farm Park.", "You work for an outside company, not the farm park.", 1],
+      ["How many hours does your line manager advise you to spend preparing?", "Six hours", ["Two hours", "Three hours", "Ten hours"], "Three hours is the length of the exam, not the preparation time.", "More than the exam, fewer than ten.", 1],
+      ["What does the brief say about the actual tasks?", "Your line manager will contact you in the next few weeks once they finalise them", ["They are printed in the Part A booklet", "You choose your own tasks", "They are the same as last year’s"], "Part A is the information you familiarise yourself with beforehand.", "The tasks are not in Part A.", 2],
+      ["Who is your work ultimately for?", "Rutherford Farm Park (via your line manager)", ["Daniel’s employees", "The competing farm park", "The farm park’s visitors"], "The brief says your line manager is preparing for a meeting with Rutherford Farm Park.", "The client of the consultancy.", 2],
+      ["Which of these is one of Rutherford Farm Park’s four goals?", "Achieve at least 70% employee satisfaction", ["Open a second farm park", "Achieve a 15% net profit margin", "Achieve 100% customer satisfaction"], "Goals: above 90% customer satisfaction, at least 70% employee satisfaction, labour turnover of 20% at most, 10% net profit margin.", "It is about how happy the staff are.", 1],
+      ["Which of these is NOT one of the four goals?", "Introduce a staff shuttle from the train station", ["Above 90% customer satisfaction", "Labour turnover of 20% at most", "A 10% net profit margin"], "A shuttle is a possible recommendation, not a goal.", "One option is a way of reaching a goal, not a goal.", 2],
+      ["What customer satisfaction is the farm park aiming for?", "Above 90%", ["At least 70%", "Exactly 95%", "Above 80%"], "It reached 95% in 2024 but only 70% in 2026.", "A high figure, higher than the employee target.", 1],
+      ["What employee satisfaction is the farm park aiming for?", "At least 70%", ["Above 90%", "At least 50%", "100%"], "Labour satisfaction was 65% in 2024, so even then it was below target.", "The lowest of the percentage goals.", 1],
+      ["What is the maximum labour turnover the farm park wants?", "20%", ["10%", "35%", "71%"], "Turnover was 35% in 2024 and 71% in 2026.", "A low figure, but not 10%.", 1],
+      ["What net profit margin is the farm park aiming for?", "10%", ["5.2%", "9.7%", "20%"], "The 2024 margin was about 9.7% and the 2026 margin about 5.2%.", "A round number.", 1],
+      ["Who was hired to manage the farm park?", "Daniel Smith", ["A local agency", "A member of the Rutherford family", "A manager from a competing farm park"], "He has a background in managing local tourist attractions.", "A tourism manager.", 1],
+      ["What did the Rutherfords decide to do once Daniel was hired?", "Focus on farming the land and leave all farm park decisions to Daniel", ["Approve every farm park decision themselves", "Sell the farm", "Run the cafe themselves"], "This gave Daniel complete control over the farm park.", "They stepped back from the farm park.", 2],
+      ["Why did the Rutherfords diversify the farm?", "Rising costs had put the farm under financial pressure", ["The farm was brand new", "Daniel told them to", "A competitor offered to buy it"], "They converted the farm into a family farm park three years ago.", "Money.", 1],
+      ["What does the farm park offer visitors?", "A soft play area, a cafe and a petting farm, plus school trips and children’s parties", ["A hotel, a spa and a golf course", "A farm shop and tractor repairs", "Rides and a cinema"], "It combines entertainment with educational experiences.", "A family attraction.", 1],
       ["How many slides does your teacher recommend for Activity 2?", "5", ["3", "7", "10"], "Introduction, three HR issues, conclusion.", "1 + 3 + 1.", 1],
       ["Which slides should cover the three HR issues?", "Slides 2, 3 and 4", ["Slides 1, 2 and 3", "Slides 3, 4 and 5", "Slide 2 only"], "Slide 1 = introduction, slide 5 = conclusion.", "They sit between the intro and conclusion.", 1],
       ["Where do the detailed explanations belong in Activity 2?", "In the speaker notes", ["Crowded onto the slides", "In an appendix slide", "Only in the introduction slide"], "Keep the slides clean; the speaker notes carry the detail.", "Not on the slides.", 1],
-      ["How many main issues does the Activity 1 report examine?", "3", ["2", "4", "5"], "Each gets problem, theory, application, impact, recommendation and drawback.", "The same number as the business goals.", 1],
-      ["What should everything you write relate to?", "Stone Stylists: its employees, customers, figures and three goals", ["Any business in the hair industry", "General management theory", "The Leeds competitor"], "It is not a general business essay.", "It is a case study exam.", 1],
-      ["What should the Activity 1 conclusion do?", "Summarise the three recommendations and say which changes matter most", ["Introduce a fourth issue", "Repeat the case study word for word", "Only list the theories"], "End by linking the changes to the three business goals.", "Summarise, then prioritise.", 2]
+      ["How many main issues does the Activity 1 report examine?", "3", ["2", "4", "5"], "Each gets problem, theory, application, impact, recommendation and drawback.", "One fewer than the number of goals.", 1],
+      ["What should everything you write relate to?", "Rutherford Farm Park: its employees, visitors, figures and four goals", ["Any business in the tourism industry", "General management theory", "The competing farm park"], "It is not a general business essay.", "It is a case study exam.", 1],
+      ["What should the Activity 1 conclusion do?", "Summarise the three recommendations and say which changes matter most", ["Introduce a fourth issue", "Repeat the case study word for word", "Only list the theories"], "End by linking the changes to the four business goals.", "Summarise, then prioritise.", 2]
     ],
 
     figs: [
-      ["What was the approximate 2024 net profit margin?", "8.2%", ["10%", "6.5%", "12.3%"], "£123,000 ÷ £1.5 million ≈ 8.2%, below the 10% target.", "Net profit divided by revenue.", 1],
-      ["Is Stone Stylists meeting its profit margin target in 2024?", "No: about 8.2% against a 10% target", ["Yes: about 12% against 10%", "Yes: exactly 10%", "No: about 2% against 10%"], "The business is missing its profitability target.", "Compare 8.2% with 10%.", 1],
-      ["How far is 2024 client retention from the 90% target?", "22 percentage points", ["12 percentage points", "18 percentage points", "24 percentage points"], "90 − 68 = 22.", "Subtract 68 from 90.", 1],
-      ["By how many percentage points did client retention fall between 2022 and 2024?", "24", ["14", "22", "10"], "92% → 68%. (22 is the gap to the target, not the fall.)", "Start from 92, not from 90.", 2],
-      ["By how many percentage points did employee satisfaction fall from 2022 to 2024?", "28", ["10", "18", "72"], "100% → 72%.", "Start from a perfect score.", 2],
-      ["By how many percentage points did absenteeism rise from 2022 to 2024?", "12", ["7", "16", "4"], "4% → 16%.", "Subtract the 2022 figure from the 2024 figure.", 2],
-      ["How many fewer employees were there in 2024 than in 2022?", "10", ["1", "9", "20"], "80 → 70.", "Compare the first and last years.", 2],
-      ["By how much did revenue fall between 2022 and 2024?", "£0.7 million", ["£0.1 million", "£0.5 million", "£1.5 million"], "£2.2 million → £1.5 million.", "2.2 minus 1.5.", 2],
-      ["By how much did net profit fall between 2022 and 2024?", "£117,000", ["£33,000", "£84,000", "£240,000"], "£240,000 − £123,000 = £117,000.", "Subtract 123 from 240.", 3],
-      ["Roughly what was the 2022 net profit margin (calculated)?", "About 10.9% (above the 10% target)", ["About 8.2% (below target)", "Exactly 10%", "About 12.5%"], "£240,000 ÷ £2.2 million ≈ 10.9%. This is a calculation, not a figure given in the case study.", "Net profit ÷ revenue, then compare with 10%.", 3],
-      ["Which pair of 2024 figures best shows employees becoming dissatisfied and less reliable?", "72% satisfaction and 16% absenteeism", ["98% satisfaction and 4% absenteeism", "90% satisfaction and 11% absenteeism", "68% satisfaction and 22% absenteeism"], "Learn these two together.", "The two worst, most recent employee figures.", 1],
-      ["Which 2024 figures show customers leaving?", "Client retention 68% and client satisfaction 75%", ["Client retention 92% and satisfaction 98%", "Client retention 82% and satisfaction 90%", "Client retention 90% and satisfaction 72%"], "Both are down from 92% / 98% in 2022.", "The most recent customer figures.", 2]
+      ["What was the approximate 2024 profit margin?", "9.7%", ["10.0%", "8.8%", "5.2%"], "£32,321 ÷ £334,311 ≈ 9.7%, just below the 10% target. This is a calculation, not a figure given in the case study.", "Profit divided by sales revenue.", 2],
+      ["What was the approximate 2026 profit margin?", "5.2%", ["9.7%", "8.8%", "15.4%"], "£15,385 ÷ £295,421 ≈ 5.2%.", "Profit divided by sales revenue.", 2],
+      ["Is the farm park meeting its profit margin target in 2026?", "No: about 5.2% against a 10% target", ["Yes: about 15% against 10%", "Yes: exactly 10%", "No: about 9.7% against 10%"], "The margin has fallen every year: about 9.7%, 8.8%, then 5.2%.", "Compare 5.2% with 10%.", 1],
+      ["Which was the only goal met in 2024?", "Customer satisfaction (95% against above 90%)", ["Employee satisfaction", "Labour turnover", "Net profit margin"], "Turnover was 35% (max 20%), labour satisfaction 65% (min 70%) and the margin about 9.7% (target 10%).", "Think of the one 2024 figure that was above its target.", 3],
+      ["In which year did customer satisfaction first fall below the 90% target?", "2025 (89%)", ["2024", "2026", "It never did"], "95% → 89% → 70%.", "Just under the target, one year after it was met.", 2],
+      ["By how many percentage points is 2026 labour turnover above the 20% maximum?", "51", ["15", "35", "49"], "71 − 20 = 51.", "Subtract the target from 71.", 2],
+      ["By how many percentage points is 2026 labour satisfaction below the 70% target?", "47", ["42", "23", "53"], "70 − 23 = 47. (42 is the fall since 2024, not the gap to the target.)", "Subtract 23 from 70.", 2],
+      ["How far is 2026 customer satisfaction from the 90% target?", "20 percentage points", ["5 percentage points", "25 percentage points", "30 percentage points"], "90 − 70 = 20.", "Subtract 70 from 90.", 1],
+      ["By how many percentage points did customer satisfaction fall between 2024 and 2026?", "25", ["20", "5", "19"], "95% → 70%. (20 is the gap to the target, not the fall.)", "Start from 95, not from 90.", 2],
+      ["By how many percentage points did labour turnover rise between 2024 and 2026?", "36", ["19", "16", "51"], "35% → 71%. (51 is the gap to the 20% maximum.)", "Subtract the 2024 figure from the 2026 figure.", 2],
+      ["By how many percentage points did labour satisfaction fall between 2024 and 2026?", "42", ["19", "47", "23"], "65% → 23%. (47 is the gap to the 70% target.)", "Start from 65.", 2],
+      ["By how many percentage points did absenteeism rise between 2024 and 2026?", "8", ["5", "10", "18"], "10% → 18%.", "Subtract the 2024 figure from the 2026 figure.", 2],
+      ["By how much did sales revenue fall between 2024 and 2026?", "£38,890", ["£7,008", "£31,882", "£295,421"], "£334,311 − £295,421 = £38,890. (£31,882 is the fall to 2025 only.)", "Compare the first and last years.", 3],
+      ["By how much did profit fall between 2024 and 2026?", "£16,936", ["£5,739", "£11,197", "£32,321"], "£32,321 − £15,385 = £16,936.", "Subtract 15,385 from 32,321.", 3],
+      ["Which statement about revenue and profit between 2024 and 2026 is correct?", "Profit fell by about half (≈52%) while revenue fell by only about 12%", ["Revenue fell faster than profit", "Both fell by about the same percentage", "Profit rose while revenue fell"], "Revenue fell £38,890 (≈11.6%) but profit fell £16,936 (≈52.4%), which suggests costs have not fallen in line with sales. The case study mentions rising costs.", "Work out each fall as a percentage of its 2024 figure.", 4],
+      ["Which pair of 2026 figures best shows employees becoming dissatisfied and less reliable?", "23% labour satisfaction and 18% absenteeism", ["65% labour satisfaction and 10% absenteeism", "42% labour satisfaction and 13% absenteeism", "71% turnover and 70% customer satisfaction"], "Learn these two together.", "The two worst, most recent employee figures.", 1],
+      ["Which 2026 figures show the visitor experience declining?", "Customer satisfaction 70% (from 95%) and sales revenue £295,421 (from £334,311)", ["Customer satisfaction 95% and sales revenue £334,311", "Customer satisfaction 89% and profit £26,582", "Labour turnover 71% and absenteeism 18%"], "Both are down from their 2024 levels.", "The most recent customer and sales figures.", 2]
     ],
 
     a1: [
-      ["In which year did Lisa appoint James as Operations Manager?", "2023", ["2022", "2024", "2021"], "He had no hairdressing industry experience.", "The year employee satisfaction first dropped to 90%.", 1],
-      ["What was James’s background before the appointment?", "Retail management", ["Hairdressing", "Barbering", "Human resources consulting"], "He wanted to bring his retail management methods into the salons.", "He had no hairdressing experience.", 1],
-      ["Why might the appointment have reduced motivation?", "Experienced employees would have welcomed the promotion", ["Employees disliked Lisa", "James paid staff less", "James closed a salon"], "It created conflict and potentially reduced employee motivation.", "Think about who might have wanted the job.", 2],
-      ["Which leadership style is Lisa described as having?", "Charismatic", ["Autocratic", "Laissez-faire", "Transactional"], "She knows employees personally, develops them individually and communicates the goals.", "Leading through personal appeal.", 1],
-      ["What is wrong with James’s daily meetings?", "They can last an hour, often produce no decisions and may need another meeting", ["They are too short", "They only involve Lisa", "They are held weekly"], "The problem is ineffective communication, not communication itself.", "Length without results.", 1],
-      ["According to the script, what is the real problem with James’s meetings?", "Ineffective communication, not communication itself", ["Too much communication", "No communication at all", "Lisa not attending"], "He was right to want communication; the execution is the issue.", "He communicates, but badly.", 2],
-      ["What is the Issue 1 recommendation for James?", "Structured democratic management: clear agendas, specific decisions, allocated responsibilities", ["Remove all meetings", "Make every decision himself", "Hand all decisions to Lisa"], "Also: develop industry knowledge and involve experienced stylists in decisions.", "Democratic, but with structure.", 1],
-      ["Besides running meetings better, what else should James do in Issue 1?", "Develop his hairdressing industry knowledge and involve experienced stylists in decisions", ["Hire a new Operations Manager", "Copy Lisa’s personal style exactly", "Stop setting targets"], "This tackles both his inexperience and the resentment of experienced staff.", "Two things: knowledge and involvement.", 2],
-      ["What is the drawback of structured democratic management?", "Consulting employees takes time", ["It reduces sales", "It breaks Herzberg’s theory", "It causes more absenteeism"], "But it should improve decisions, employee support and efficiency.", "Asking people takes longer than telling them.", 1],
-      ["Why does James refuse to discipline employees?", "He believes in a culture of family, loyalty and lifetime commitment", ["He does not know the rules", "Lisa told him not to", "He is afraid of the union"], "That belief lets poor behaviour continue.", "A ‘family’ culture.", 1],
-      ["Which behaviours go unpunished at Stone Stylists?", "Leaving shifts early, personal calls on the salon floor and absence without notice", ["Stealing stock", "Refusing to sell products", "Arriving early"], "They damage productivity and the business’s reputation.", "Three poor behaviours of time and attention.", 1],
-      ["What does the unpunished behaviour damage?", "Productivity and the reputation of the business", ["Only James’s authority", "Only the Leeds competitor", "Only stock levels"], "It threatens customer satisfaction and retention.", "Two things.", 2],
-      ["What should James introduce to improve performance (Issue 2)?", "Regular monitoring, constructive feedback and fair disciplinary procedures", ["Daily sales prizes only", "Longer daily meetings", "Pay cuts"], "He should also recognise good performance, not rely on punishment alone.", "Expectations plus fairness.", 1],
-      ["Why should James recognise good performance as well as discipline?", "Employees must know what is expected and also feel valued", ["Discipline is illegal", "Recognition replaces pay", "It removes the need for targets"], "Herzberg: motivators such as recognition drive motivation.", "Think of both ‘expected’ and ‘valued’.", 2],
-      ["What is the drawback of stricter management in Issue 2?", "It could initially damage relationships with staff used to Lisa’s personal leadership", ["It always reduces sales", "It makes meetings longer", "It lowers client satisfaction immediately"], "Staff are accustomed to a more personal style.", "A short-term people problem.", 2],
-      ["What did James introduce as part of his sales approach (Issue 3)?", "Daily sales targets, scripted conversations, a weekly top-seller noticeboard and prizes", ["Weekly customer surveys", "A staff suggestion box", "Flexible shifts"], "This resembles Taylor’s Scientific Management.", "Targets, scripts, league table, prizes.", 1],
-      ["Why are experienced stylists uncomfortable with James’s selling approach?", "They believe excellent customer service should come first", ["They want lower targets only", "They dislike noticeboards", "They are paid less"], "Several customers have complained.", "Service versus selling.", 1],
-      ["Which two goals does the aggressive-selling issue threaten most?", "Being Sheffield’s number one salon and 90% client retention", ["10% profit margin and opening on Sundays", "Reducing absenteeism and hiring more staff", "Lower costs and higher prices"], "Complaints damage reputation and loyalty.", "Reputation and loyalty.", 2],
-      ["What is the Issue 3 recommendation?", "A balanced system measuring customer satisfaction, service quality and appropriate product sales", ["Raise the daily targets", "Remove all targets and rewards", "Reward only the highest sales figures"], "Support it with Herzberg: recognition and responsibility.", "Balanced, not just sales.", 1],
-      ["What is the drawback of the balanced performance system?", "Sales may increase more slowly at first", ["Customers will leave", "Staff will refuse all targets", "It breaks Taylor’s theory"], "Customer loyalty should provide longer-term benefits.", "Short-term versus long-term.", 1],
-      ["What should the Activity 1 conclusion say James must improve?", "Communication, performance management and the way he motivates employees", ["Only sales targets", "Only meeting length", "Only the Sheffield location"], "These should improve satisfaction, customer experience and profitability.", "Three areas, matching the three issues.", 2]
+      ["Which management style does Daniel use?", "Autocratic: a top-down style where he makes all the decisions without consulting staff", ["Democratic", "Laissez-faire", "Charismatic"], "He decides without consulting employees who are directly involved in daily operations.", "He decides; they follow.", 1],
+      ["What did Daniel decide without consulting his team when planning for Christmas?", "Staffing levels, event schedules and promotional activities", ["Only the cafe menu", "Staff wages and bonuses", "Which school trips to cancel"], "This made employees feel excluded and affected their work and motivation.", "Three things about running the busy season.", 1],
+      ["What was the effect of Daniel not consulting staff?", "Employees felt excluded from decision-making, which affected their work and motivation", ["Employees felt empowered", "Sales increased immediately", "Employees asked for more meetings"], "It links to the falling labour satisfaction figures.", "Staff felt left out.", 1],
+      ["How does Daniel respond when an employee makes a mistake?", "He reprimands them, even if colleagues and visitors are present", ["He treats it as a learning opportunity", "He ignores it", "He only speaks to them in private"], "He has a low tolerance for mistakes.", "Publicly.", 1],
+      ["What effect have Daniel’s reprimands had on employees?", "Fear and anxiety, and reluctance to take the initiative or suggest improvements", ["Better performance", "More ideas from staff", "Higher satisfaction"], "They are scared of being severely reprimanded.", "Staff are afraid.", 1],
+      ["What is Daniel’s main concern?", "Making sure all jobs are completed efficiently and within the set guidelines", ["Achieving the farm park’s long-term strategic goals", "Building friendships between staff", "Raising employee satisfaction"], "He prefers a controlled work environment and follows procedures and policies.", "Tasks and rules, not people.", 1],
+      ["What is the weakness of Daniel’s narrow focus on short-term goals?", "He does not consider the farm park’s larger, strategic goals", ["He sets goals that are too ambitious", "He ignores procedures", "He never completes tasks"], "The four goals are all strategic: satisfaction, turnover and profit.", "Short-term versus long-term.", 2],
+      ["Why did the Rutherfords hire Daniel?", "They lacked the expertise to run a farm park, and he had a background in managing local tourist attractions", ["He was a family friend with farming experience", "He had run a competing farm park", "He was recommended by an agency"], "They believed his visitor management and customer service experience would help.", "Experience they did not have.", 1],
+      ["Why has hiring Daniel not fully solved the farm park’s problems?", "His management style is hurting employees, and all decisions were left to him", ["He has no tourism experience", "He refuses to follow procedures", "He spends too much on staff"], "Satisfaction, turnover, absenteeism and customer satisfaction have all got worse.", "A good CV does not guarantee good people management.", 3],
+      ["What is the Issue 1 recommendation for Daniel’s decision making?", "A more democratic, consultative style: involve employees in decisions such as seasonal planning", ["Let the Rutherfords make all decisions", "Stop planning for Christmas", "Hold longer daily meetings"], "The competing farm park showed collaborative working between management and employees.", "Ask the people doing the work.", 1],
+      ["What is the drawback of a more consultative style?", "Consulting takes time, and Daniel may find it hard to give up control", ["It reduces visitor numbers", "It always increases costs", "It stops decisions being made"], "It should still improve decisions, employee support and motivation.", "Asking people takes longer than telling them.", 1],
+      ["What is the Issue 2 recommendation for how Daniel handles mistakes?", "Give constructive feedback in private and treat mistakes as chances to learn", ["Increase the number of public reprimands", "Remove all procedures", "Stop staff making suggestions"], "This should rebuild confidence and encourage initiative and improvement ideas.", "The opposite of public reprimands.", 1],
+      ["What is the drawback of changing how Daniel gives feedback?", "He may need coaching or training, and standards could slip if it is handled badly", ["Staff will become more fearful", "It will cost nothing", "It will increase turnover immediately"], "The benefit is staff who feel safe to take the initiative.", "Daniel has to change too.", 2],
+      ["What is the Issue 3 recommendation for Daniel’s short-term focus?", "Link day-to-day management to the four goals, with targets and regular reviews", ["Remove all targets", "Focus only on completing tasks", "Stop following procedures"], "The Rutherfords could review progress against the goals with Daniel.", "Connect daily work to the strategy.", 2],
+      ["What is the drawback of linking management to the four goals?", "It takes management time to set up and Daniel may resist leaving his routine", ["It reduces customer satisfaction", "It breaks employment law", "It stops tasks being completed"], "But it keeps decisions pointing towards long-term success.", "Time and resistance.", 2],
+      ["Which goals does Daniel’s style most directly threaten?", "Employee satisfaction (at least 70%) and labour turnover (20% at most)", ["Customer satisfaction and profit margin only", "Profit margin only", "None: they depend only on visitor numbers"], "Staff feel excluded, scared and undervalued, so they leave. The effects then reach customers and profit.", "Think of how his decisions and reprimands affect staff first.", 2],
+      ["What should the Activity 1 conclusion say Daniel must improve?", "How he makes decisions, how he handles mistakes and how he keeps the strategic goals in view", ["Only the farm park’s marketing", "Only staff wages", "Only the staffroom"], "These should improve satisfaction, visitor experience and profitability.", "Three areas, matching the three issues.", 2]
     ],
 
     a2: [
-      ["What happened to employee satisfaction from 2022 to 2024?", "100% → 90% → 72%", ["72% → 90% → 100%", "98% → 90% → 75%", "92% → 82% → 68%"], "The falling trend is the evidence for the performance management issue.", "A steady decline from a perfect score.", 1],
-      ["What happened to absenteeism from 2022 to 2024?", "4% → 11% → 16%", ["16% → 11% → 4%", "11% → 4% → 16%", "4% → 16% → 11%"], "A steady increase.", "Rising every year.", 1],
-      ["What is the Activity 2 Issue 1 recommendation?", "Quarterly performance monitoring and annual performance reviews", ["Weekly disciplinary hearings", "Daily sales targets", "Monthly pay rises"], "Following the example of the Leeds salon chain.", "Regular checks plus a yearly review.", 1],
-      ["What should employees receive under the performance management recommendation?", "Constructive feedback, individual targets and appropriate rewards", ["Only warnings", "Only bonuses", "Only a noticeboard ranking"], "This helps identify problems earlier, improve motivation and reduce absenteeism.", "Three elements.", 2],
-      ["What did James introduce without making sure staff had the skills?", "Hair extensions and beauty treatments", ["Sunday opening", "An IT staffing system", "A new loyalty scheme"], "Some employees cannot deliver them, and departures made it worse.", "New services.", 1],
-      ["What is the problem with James’s new services?", "The business advertises services it cannot always deliver with qualified staff", ["The services are too cheap", "No customers want them", "Competitors copied them"], "That harms satisfaction and retention.", "Promising what you cannot provide.", 1],
-      ["What is the Activity 2 Issue 2 recommendation?", "Conduct a Training Needs Analysis and provide appropriate training", ["Fire employees who lack skills", "Stop offering extensions", "Hire only from Leeds"], "On-the-job and/or off-the-job training; consider an academy partnership.", "Find the gap, then fill it.", 1],
-      ["What does the Leeds competitor already have that Stone Stylists could copy for training?", "Links with a local hairdressing and beauty academy", ["A free training van", "A franchise agreement", "An apprenticeship levy"], "Stone Stylists should consider a similar partnership.", "A partnership with a college-type body.", 1],
-      ["What are the benefits of training more employees?", "More appointment availability, revenue and customer satisfaction", ["Fewer customers", "Lower wages", "Less need for planning"], "More staff can deliver extensions and beauty treatments.", "Three benefits.", 2],
-      ["What is the drawback of training?", "It costs money and staff are unavailable while training", ["It reduces satisfaction permanently", "It breaks Herzberg’s theory", "It increases absenteeism by law"], "It is an investment in the future workforce.", "Money and time.", 1],
-      ["What went wrong with holiday management before Christmas?", "James approved several holidays in the week before Christmas without checking cover", ["James banned all holidays", "Staff worked double shifts", "The salon closed for a week"], "Result: cancelled appointments and unhappy customers.", "Approved without checking.", 1],
-      ["Why have some customers moved to competitors?", "Competitors open on Sundays and later on weekdays", ["Competitors are cheaper", "Competitors offer free treatments", "Stone Stylists closed a salon"], "Stone Stylists does not offer suitable opening times.", "Opening hours.", 1],
-      ["What problem has James had with shift patterns?", "He has been unable to agree new shift patterns with employees", ["He has not tried to change them", "He changed them without telling anyone", "Lisa blocked all changes"], "That prevents longer or Sunday opening.", "Agreement is the issue.", 2],
-      ["What is the Activity 2 Issue 3 recommendation?", "Proper HR planning: an IT staffing system and negotiated flexible shift patterns", ["Close on Sundays permanently", "Ban holiday requests", "Raise prices"], "Possibly voluntary Sunday and evening shifts.", "Plan staffing, then negotiate flexibility.", 1],
-      ["What would the IT staffing system monitor?", "Holiday requests, absences and staffing requirements", ["Customer complaints only", "Product sales only", "Salon rent"], "Similar to the system the Leeds competitor uses.", "Everything about who is available.", 2],
-      ["What are the drawbacks of the HR planning recommendation?", "Employees may resist changing patterns and extra staffing costs could affect profit", ["It would reduce opening hours", "It would increase cancelled appointments", "It would reduce retention"], "Better hours and fewer cancellations should improve satisfaction and retention.", "Resistance and cost.", 2]
+      ["What happened to labour turnover from 2024 to 2026?", "35% → 52% → 71%", ["71% → 52% → 35%", "35% → 71% → 52%", "10% → 13% → 18%"], "It doubled, against a goal of 20% at most.", "Rising every year.", 1],
+      ["What happened to labour satisfaction from 2024 to 2026?", "65% → 42% → 23%", ["23% → 42% → 65%", "65% → 23% → 42%", "95% → 89% → 70%"], "A steady decline, against a goal of at least 70%.", "Falling every year.", 1],
+      ["How are employees at the farm park paid?", "The National Minimum Wage", ["Above-market wages plus bonuses", "Commission based on visitor numbers", "Performance-related pay"], "Additional incentives stopped when Daniel was appointed.", "The lowest legal pay.", 1],
+      ["What happened to staff incentives when Daniel was appointed?", "Any additional incentives for staff stopped", ["They were doubled", "They were replaced by bonuses", "They were never offered"], "Young staff who love farming and animal care lost an extra reason to stay.", "They disappeared.", 1],
+      ["What do employees say they want in the staffroom?", "A fridge, a microwave and a toaster", ["A games room, a sofa and a TV", "A gym and showers", "A coffee machine, a kettle and a dishwasher"], "They can only take breaks in an ill-equipped staffroom.", "Three kitchen items.", 1],
+      ["What does the job not offer, according to the case study?", "Opportunities for advancement or additional benefits", ["Regular full-time hours", "Work with animals", "Any pay at all"], "The work is regular with full-time hours, but there is no advancement and there are no extra benefits.", "Prospects.", 1],
+      ["What is missing that younger staff would welcome?", "Social events and team-building activities", ["More compulsory overtime", "A uniform", "Longer shifts"], "They would help build friendships and enhance experience at work.", "Staff relationships.", 1],
+      ["Why is commuting difficult for employees?", "The park is remote, public transport is limited and there is no shuttle from the nearest train station", ["Daniel has banned car parking", "The staff all live far away on purpose", "The farm park shuts too early"], "This hits early and late shifts hardest and is a recruitment challenge.", "Location and transport.", 1],
+      ["How have employees dealt with the commuting problem themselves?", "By creating an informal car share scheme", ["By asking Daniel for a staff minibus", "By living on the farm", "By only working early shifts"], "They arrange to pick each other up.", "Staff helping staff.", 1],
+      ["Why did the farm park use agency staff?", "To manage increased bookings in busy periods such as school holidays and Christmas", ["To save money on permanent staff wages permanently", "Because Daniel wanted to fire permanent staff", "Because the Rutherfords insisted"], "It provided manpower but caused new problems.", "Busy periods.", 1],
+      ["What problem did agency staff cause?", "They had little training and little customer service experience, so engagement quality declined", ["They demanded higher pay", "They refused to work at Christmas", "They stole from the farm park"], "There was a noticeable decline in the quality of customer engagement at peak times.", "Skills and training.", 1],
+      ["How did Daniel treat permanent staff in busy periods?", "He asked them to work longer hours without telling them in advance and did not consider their personal lives", ["He gave them extra time off", "He gave them weeks of notice", "He hired agency staff to cover all their hours"], "Workload, crowds and under-trained temporary staff left them exhausted.", "No notice.", 1],
+      ["What did visitors complain about?", "Poor communication, unprofessional behaviour and a lack of knowledge among employees", ["High ticket prices", "Too few animals", "Long queues for the cafe only"], "The complaints damaged the farm park’s reputation.", "Staff behaviour and knowledge.", 1],
+      ["What did the visitor complaints show?", "A growing difference between the Rutherfords’ ambitions and their ability to deliver a high-quality visitor experience", ["That the farm park was too cheap", "That the cafe needs a new menu", "That the Rutherfords should sell the farm"], "The farm park wants over 90% customer satisfaction but achieved 70% in 2026.", "Ambition versus delivery.", 2],
+      ["What is the Activity 2 Issue 1 recommendation (motivation and retention)?", "Introduce motivators: development opportunities, a career path, recognition, social events and a better equipped staffroom", ["Cut wages to save money", "Stop all incentives", "Hire only agency staff"], "The competing farm park has several motivators in place to support retention.", "Give staff reasons to stay.", 1],
+      ["What is the drawback of introducing more motivators and incentives?", "It costs money while profit is falling, and benefits may take time to show", ["It reduces satisfaction", "It increases absenteeism by law", "It reduces visitor numbers"], "It should reduce turnover and the cost of constantly recruiting and training new staff.", "Money and time.", 1],
+      ["What is the Activity 2 Issue 2 recommendation (recruitment, agency staff and training)?", "A clear training plan and induction, and recruiting and training seasonal staff directly rather than relying on untrained agency staff", ["Hire more agency staff", "Stop using any seasonal staff", "Train only managers"], "The competing farm park has worker development opportunities and a clear training plan.", "Skills before peak times.", 1],
+      ["What is the drawback of training seasonal staff directly?", "It takes time and money before peak periods, and some seasonal staff may not stay", ["It makes customers complain", "It breaks Herzberg’s theory", "It increases absenteeism by law"], "Better-trained staff should improve customer engagement and satisfaction.", "Cost and time.", 2],
+      ["What is the Activity 2 Issue 3 recommendation (planning, shifts and travel)?", "HR planning: forecast busy periods, give advance notice of rotas and overtime, and improve travel to work", ["Ban holiday requests", "Reduce opening hours", "Make all overtime compulsory"], "For example a formal car share, a shuttle from the train station, or shifts matched to transport.", "Plan staffing, then support staff getting there.", 1],
+      ["What are the drawbacks of the HR planning recommendation?", "Planning takes time, a shuttle or travel support costs money and not all staff will use it", ["It reduces visitor numbers", "It would increase complaints", "It would stop the car share"], "Fewer exhausted staff and easier recruitment should help retention and service quality.", "Time and cost.", 2]
     ],
 
     theory: [
       ["Which Herzberg factors prevent dissatisfaction?", "Hygiene factors", ["Motivators", "Taylor factors", "Charismatic factors"], "Hygiene factors prevent dissatisfaction but do not motivate by themselves.", "The name suggests keeping things clean.", 1],
-      ["Which of these is a Herzberg motivator?", "Recognition", ["Working conditions", "Job security", "Company policy"], "Motivators: recognition, responsibility, achievement.", "Something that makes people feel valued.", 1],
-      ["Which of these is NOT a Herzberg motivator?", "Working conditions", ["Recognition", "Responsibility", "Achievement"], "Working conditions are a hygiene factor.", "It is about the environment, not growth.", 2],
-      ["Which theory places importance on financial rewards and productivity?", "Taylor’s Scientific Management", ["Herzberg’s Two-Factor Theory", "Charismatic leadership", "Democratic management"], "James’s daily targets, scripts and prizes resemble it.", "A classic ‘pay for output’ approach.", 1],
-      ["Which theory best explains why recognition and responsibility improve satisfaction?", "Herzberg’s Two-Factor Theory", ["Taylor’s Scientific Management", "Autocratic management", "Training Needs Analysis"], "Use it in Issues 2 and 3 of Activity 1.", "Two factors.", 1],
-      ["What does a Training Needs Analysis identify?", "The gap between employees’ existing skills and the skills the business requires", ["Which employees to dismiss", "The best salon location", "How much to charge customers"], "Then provide appropriate training.", "A skills gap.", 1],
+      ["Which of these is a Herzberg motivator?", "Opportunities for advancement", ["Pay", "Working conditions", "Company policy"], "Motivators: achievement, recognition, responsibility, advancement.", "Something that helps people grow.", 1],
+      ["Which of these is a Herzberg hygiene factor?", "Working conditions", ["Recognition", "Advancement", "Achievement"], "Others include pay, company policy and job security.", "It is about the environment, not growth.", 2],
+      ["Using Herzberg, how would you describe the lack of advancement at the farm park?", "A missing motivator", ["A missing hygiene factor", "A Taylor incentive", "A strength of the job"], "Without motivators, staff are not motivated to stay.", "Advancement is about growth.", 2],
+      ["Using Herzberg, how would you describe the ill-equipped staffroom?", "A hygiene factor (working conditions)", ["A motivator (recognition)", "A motivator (achievement)", "Not covered by Herzberg"], "It prevents dissatisfaction if good, and causes it if poor.", "Think environment.", 2],
+      ["Using Herzberg, how would you describe paying only the National Minimum Wage?", "A hygiene factor (pay) that is only the bare minimum", ["A motivator", "A Maslow need", "An example of democratic leadership"], "Pay prevents dissatisfaction if adequate but does not motivate on its own.", "Pay is not a motivator.", 3],
+      ["Which Maslow level is affected by the lack of social events and team-building?", "Social (belonging) needs", ["Physiological needs", "Safety needs", "Self-actualisation"], "Staff cannot build friendships at work.", "Friendship and belonging.", 2],
+      ["Which Maslow level relates to employees feeling unhappy and undervalued?", "Esteem needs", ["Physiological needs", "Safety needs", "Social needs"], "Recognition and respect are esteem needs.", "Feeling valued.", 2],
+      ["Which leadership style involves making all decisions without consulting employees?", "Autocratic", ["Democratic", "Laissez-faire", "Paternalistic"], "This is Daniel’s style.", "One person decides.", 1],
+      ["Which leadership style involves consulting employees in decisions?", "Democratic", ["Autocratic", "Laissez-faire", "Scientific"], "Daniel should use it, but with clear structure.", "‘Demos’ means people.", 1],
+      ["Which style leaves employees to make decisions with very little direction?", "Laissez-faire", ["Autocratic", "Democratic", "Scientific"], "The Rutherfords handing everything to Daniel is closer to this, from their side.", "‘Let it be.’", 2],
+      ["What does a top-down communication style mean?", "Managers make decisions and pass them down without consulting employees", ["Employees make decisions and managers follow", "Only written communication is used", "Staff only communicate with each other"], "Daniel’s Christmas planning is an example.", "Direction of travel: downwards.", 1],
+      ["Daniel’s focus on set procedures and efficient task completion is closest to which approach?", "Taylor’s Scientific Management", ["Herzberg’s Two-Factor Theory", "Maslow’s Hierarchy of Needs", "Laissez-faire leadership"], "It stresses efficiency, close control and set methods. It pays little attention to how employees feel.", "A classic ‘controlled’ approach.", 3],
+      ["What does a Training Needs Analysis identify?", "The gap between employees’ existing skills and the skills the business requires", ["Which employees to dismiss", "The best location for the farm park", "How much to charge visitors"], "Then provide appropriate training.", "A skills gap.", 1],
       ["What is on-the-job training?", "Employees learn while working", ["Employees attend external courses", "Employees train only at home", "Employees watch videos only"], "Compare off-the-job training.", "Learning in the workplace.", 1],
-      ["What is off-the-job training?", "Employees attend external training courses", ["Employees learn while working", "Employees train managers", "Employees job-share"], "For example, via an academy partnership.", "Away from the salon.", 1],
-      ["What does human resource planning mean?", "The correct number of employees, with the correct skills, available at the correct times", ["Hiring as many staff as possible", "Setting sales targets", "Controlling prices"], "Staffing, skills, timing.", "Three corrects.", 1],
-      ["Which management style involves consulting employees in decisions?", "Democratic", ["Autocratic", "Laissez-faire", "Scientific"], "James should use it with clear structure.", "‘Demos’ means people.", 1],
-      ["Which style describes Lisa knowing employees personally and communicating goals?", "Charismatic leadership", ["Scientific management", "Autocratic management", "Bureaucratic management"], "She develops people individually.", "Leading through personal appeal.", 1]
+      ["What is off-the-job training?", "Employees attend external training courses", ["Employees learn while working", "Employees train managers", "Employees job-share"], "It takes staff away from their normal work.", "Away from the farm park.", 1],
+      ["What does human resource planning mean?", "The correct number of employees, with the correct skills, available at the correct times", ["Hiring as many staff as possible", "Setting visitor targets", "Controlling prices"], "Staffing, skills, timing.", "Three corrects.", 1],
+      ["What does labour turnover measure?", "The percentage of employees who leave and need replacing over a period", ["How often employees are absent", "How much each employee earns", "How many visitors each employee serves"], "A 71% turnover means staff are leaving at a very high rate.", "People leaving.", 1],
+      ["What does labour absenteeism measure?", "How much employees are absent from work when they should be there", ["How many employees leave each year", "How satisfied employees are", "How many hours employees work"], "It rose from 10% to 18%.", "Not turning up.", 1],
+      ["What is net profit margin?", "Net profit as a percentage of sales revenue", ["Sales revenue as a percentage of costs", "Profit per employee", "Profit per visitor"], "Net profit ÷ sales revenue × 100.", "A percentage of sales.", 2],
+      ["What is diversification?", "Expanding into new products, services or activities", ["Cutting costs", "Selling the business", "Reducing the number of staff"], "The Rutherfords turned a working farm into a family farm park.", "Doing something additional.", 1]
     ],
 
     recs: [
-      ["Which Activity 2 recommendation follows the Leeds salon chain’s example?", "Quarterly performance monitoring and annual performance reviews", ["Daily team meetings", "Weekly sales prizes", "Mandatory Sunday shifts"], "It was described as a successful example.", "A regular review rhythm.", 2],
-      ["Which tool is similar to one used by the Leeds competitor for staffing?", "An IT staffing system", ["A paper rota", "A noticeboard", "A suggestion box"], "It monitors holidays, absences and staffing needs.", "Software.", 2],
-      ["Which recommendation would reduce cancelled pre-Christmas appointments?", "An IT staffing system that checks cover before approving holidays", ["More daily meetings", "Higher sales targets", "A staff noticeboard"], "It supports proper HR planning.", "Check cover before approving.", 2],
-      ["Which recommendation would help Stone Stylists open on Sundays?", "Negotiating flexible shift patterns with voluntary Sunday and evening shifts", ["Banning all holidays", "Training managers in Leeds", "Reducing prices"], "Drawback: employees may resist, and costs may rise.", "Voluntary shifts.", 2],
-      ["How would structured democratic management help the goals?", "Better decisions, more employee support and more efficient meetings", ["Faster promotion for James", "Lower wages", "Fewer customers"], "It improves communication, a key step towards all three goals.", "Three benefits.", 2],
-      ["How would a balanced performance system help the goals?", "It protects service quality and client loyalty, supporting 90% retention", ["It maximises daily sales only", "It removes all targets", "It replaces Lisa"], "Measures customer satisfaction, service quality and appropriate product sales.", "Loyalty is long-term.", 2]
+      ["Which recommendation follows the competing farm park’s collaborative working?", "Regular consultation between managers and employees before key decisions", ["Daily sales targets", "Public praise for top sellers only", "Fewer team meetings"], "It would address the exclusion staff felt over the Christmas planning.", "Management and employees together.", 2],
+      ["Which recommendation follows the competing farm park’s motivators for retention?", "Introduce incentives, benefits and recognition", ["Freeze pay at the National Minimum Wage", "Stop all social events", "Reduce staff breaks"], "It targets turnover and satisfaction.", "Reasons to stay.", 2],
+      ["Which recommendation follows the competing farm park’s worker development opportunities?", "Create a career path with opportunities for advancement and development", ["Hire more agency staff", "Cut all training", "Remove staff responsibilities"], "Advancement is a Herzberg motivator.", "Chances to grow.", 2],
+      ["Which recommendation follows the competing farm park’s clear training plan?", "A training plan covering induction and customer service for all staff, including seasonal workers", ["Training only for managers", "No training for temporary staff", "One-off training for Daniel"], "It would raise the quality of customer engagement at peak times.", "A plan for skills.", 2],
+      ["Which recommendation would help staff who struggle to get to early or late shifts?", "A shuttle or formal car share from the train station, or shifts matched to transport", ["More agency staff", "A compulsory overtime policy", "A lower wage"], "Drawback: it costs money and not all staff would use it.", "Travel.", 2],
+      ["Which recommendation would reduce staff exhaustion in busy periods?", "Forecast demand and give advance notice of rotas and overtime", ["Ask staff to work longer hours at short notice", "Reduce permanent staff", "Hire untrained agency staff"], "It supports proper HR planning.", "Plan and warn.", 2],
+      ["Which recommendation would reduce the agency staff problem?", "Recruit and train seasonal staff early, with a proper induction", ["Hire the same agency staff with no training", "Remove all seasonal staff", "Only use permanent staff at Christmas"], "Better-trained staff should improve engagement and customer satisfaction.", "Skills before the rush.", 2],
+      ["How would more consultation and recognition help the goals?", "Staff feel valued, supporting at least 70% employee satisfaction and lower turnover", ["Visitor numbers rise automatically", "Wages fall", "Absenteeism is no longer measured"], "Satisfied staff deliver better service, which supports customer satisfaction and profit.", "Look at the staff goals first.", 2],
+      ["How would a clear training plan help the goals?", "Better-trained staff improve customer engagement, supporting above 90% customer satisfaction", ["It removes the need for a profit margin", "It guarantees turnover below 20%", "It makes staff work for free"], "It also reduces complaints that damage reputation.", "Skills lead to service.", 2]
     ],
 
     tech: [
       ["Which is the overall answer structure to remember?", "Problem, evidence, theory, business impact, recommendation, drawback", ["Theory, problem, drawback, recommendation, impact, evidence", "Recommendation, theory, problem, evidence, drawback, impact", "Evidence, drawback, theory, problem, recommendation, impact"], "Problem. Evidence. Theory. Business impact. Recommendation. Drawback.", "It starts with the problem and ends with the drawback.", 1],
-      ["What must every recommendation include?", "How it would work, why it would help and a potential drawback", ["A new theory", "A list of every employee", "A picture of the salon"], "A recommendation without a drawback is incomplete.", "Three parts.", 1],
-      ["Instead of saying ‘performance has decreased’, what should you do?", "Give the exact figures and how much it decreased", ["Add more adjectives", "Mention the competitor", "Repeat it twice"], "Use actual figures.", "Be precise.", 1],
-      ["What should you always link your explanation back to?", "One of the three business goals", ["The exam board", "A different case study", "James’s hobbies"], "That turns a general answer into a strong answer.", "Goals.", 1],
-      ["What is the wrong way to use a theory?", "Describing Herzberg without applying it to Stone Stylists", ["Linking Herzberg to recognition and feedback", "Applying Herzberg to staff satisfaction", "Using Herzberg to support a recommendation"], "Apply it: how recognition, feedback and responsibility could improve satisfaction.", "Theory alone gains few marks.", 1],
-      ["What is the first piece of exam technique in the script?", "Read every word of the case study", ["Write the conclusion first", "Memorise only the figures", "Ignore the competitor"], "Details about employees, customers, decisions and the competitor all matter.", "Start with reading.", 1],
-      ["Which sentence is the strongest exam sentence?", "Client retention fell from 92% in 2022 to 68% in 2024, 22 points below the 90% target", ["Client retention has gone down a lot", "Customers are leaving more", "Retention is bad because James is bad"], "Specific figures, a comparison and a link to a goal.", "Look for numbers and the target.", 2],
-      ["How many key pieces of technique does the script list?", "5", ["3", "4", "7"], "Read everything, use figures, link to goals, explain recommendations fully, apply theories.", "Count the ‘first… second…’.", 2],
-      ["Which should be the focus of Activity 2?", "Performance management, training and workforce planning", ["Leadership styles and sales targets", "Pricing and marketing", "Premises and equipment"], "Activity 1 = management and leadership; Activity 2 = HR.", "HR topics.", 1],
-      ["Which should be the focus of Activity 1?", "Management and leadership", ["Training and planning only", "Marketing campaigns", "Finance and tax"], "James’s leadership, motivation and sales targets.", "The style of managing.", 1]
+      ["What must every recommendation include?", "How it would work, why it would help and a potential drawback", ["A new theory", "A list of every employee", "A picture of the farm park"], "A recommendation without a drawback is incomplete.", "Three parts.", 1],
+      ["Instead of saying ‘performance has decreased’, what should you do?", "Give the exact figures and how much it decreased", ["Add more adjectives", "Mention the competing farm park", "Repeat it twice"], "Use actual figures.", "Be precise.", 1],
+      ["What should you always link your explanation back to?", "One of the four business goals", ["The exam board", "A different case study", "Daniel’s hobbies"], "That turns a general answer into a strong answer.", "Goals.", 1],
+      ["What is the wrong way to use a theory?", "Describing Herzberg without applying it to Rutherford Farm Park", ["Linking Herzberg to the lack of advancement", "Applying Herzberg to the staffroom and pay", "Using Herzberg to support a recommendation"], "Apply it: how advancement, recognition and better conditions could improve satisfaction.", "Theory alone gains few marks.", 1],
+      ["What is the first piece of exam technique?", "Read every word of the case study", ["Write the conclusion first", "Memorise only the figures", "Ignore the competing farm park"], "Details about employees, visitors, decisions and the competitor all matter.", "Start with reading.", 1],
+      ["Which sentence is the strongest exam sentence?", "Labour turnover rose from 35% in 2024 to 71% in 2026, 51 points above the 20% maximum", ["Labour turnover has gone up a lot", "Staff are leaving more", "Turnover is bad because Daniel is bad"], "Specific figures, a comparison and a link to a goal.", "Look for numbers and the target.", 2],
+      ["How many key pieces of technique does this revision list?", "5", ["3", "4", "7"], "Read everything, use figures, link to goals, explain recommendations fully, apply theories.", "Count the ‘first… second…’.", 2],
+      ["Where should you look for ideas for recommendations?", "At what the competing farm park does well", ["At a different business", "In the Rutherfords’ family history", "At visitor numbers only"], "Its collaboration, motivators, development opportunities and training plan are the model.", "The case study gives you a benchmark.", 2],
+      ["Which should be the focus of Activity 2?", "Human resource management: motivation, retention, training and planning", ["Leadership styles and decision making only", "Pricing and marketing", "Premises and equipment"], "Activity 1 = management and leadership; Activity 2 = HR.", "HR topics.", 1],
+      ["Which should be the focus of Activity 1?", "Management and leadership", ["Training and planning only", "Marketing campaigns", "Finance and tax"], "Daniel’s leadership style, decisions and focus.", "The style of managing.", 1]
     ]
   },
 
   /* ---------- TRUE / FALSE: [statement, true?, explanation, hint, level] ---------- */
   tf: {
     goals: [
-      ["The exam asks for a general business essay about management.", false, "Everything must relate to Stone Stylists."],
+      ["The exam asks for a general business essay about management.", false, "Everything must relate to Rutherford Farm Park."],
       ["Activity 1 is worth the same number of marks as Activity 2.", true, "44 marks each."],
-      ["Stone Stylists’ target net profit margin is 10%.", true, "2024 actual was about 8.2%."],
-      ["Stone Stylists’ target client retention is 95%.", false, "It is 90%."],
-      ["In Activity 2, the detailed explanations go on the slides.", false, "They belong in the speaker notes."]
+      ["Rutherford Farm Park’s target net profit margin is 10%.", true, "The margin was about 5.2% in 2026."],
+      ["Rutherford Farm Park’s target is to keep labour turnover to a maximum of 20%.", true, "It was 71% in 2026."],
+      ["Rutherford Farm Park’s target employee satisfaction is above 90%.", false, "It is at least 70%. Above 90% is the customer satisfaction goal."],
+      ["In Activity 2, the detailed explanations go on the slides.", false, "They belong in the speaker notes."],
+      ["The set task brief tells you exactly which tasks you will complete.", false, "Your line manager will contact you once they finalise the tasks."]
     ],
     figs: [
-      ["Net profit in 2024 was £123,000.", true, "Down from £240,000 in 2022."],
-      ["Revenue in 2024 was £2.1 million.", false, "£1.5 million; £2.1 million was 2023."],
-      ["Client retention in 2024 was 68%.", true, "A 22-point gap to the 90% target."],
-      ["Absenteeism fell between 2022 and 2024.", false, "It rose from 4% to 16%."],
-      ["The 2024 profit margin is above the 10% target.", false, "It is about 8.2%."],
-      ["Employee satisfaction in 2024 was 72%.", true, "Down from 100% in 2022."],
-      ["The number of employees rose between 2022 and 2024.", false, "80 → 79 → 70."],
-      ["Client satisfaction in 2023 was 90%.", true, "98% → 90% → 75%."]
+      ["Profit in 2026 was £15,385.", true, "Down from £32,321 in 2024."],
+      ["Sales revenue in 2026 was £302,429.", false, "£295,421; £302,429 was 2025."],
+      ["Customer satisfaction in 2026 was 70%.", true, "Down from 95% in 2024."],
+      ["Labour absenteeism fell between 2024 and 2026.", false, "It rose from 10% to 18%."],
+      ["The 2026 profit margin is above the 10% target.", false, "It is about 5.2%."],
+      ["Labour satisfaction in 2026 was 23%.", true, "Down from 65% in 2024."],
+      ["Labour turnover rose every year between 2024 and 2026.", true, "35% → 52% → 71%."],
+      ["The 2024 profit margin met the 10% target.", false, "About 9.7%, just below."],
+      ["Customer satisfaction in 2025 was 89%.", true, "95% → 89% → 70%."]
     ],
     a1: [
-      ["James had hairdressing industry experience when appointed.", false, "He came from retail management."],
-      ["James’s daily meetings often produced no decisions.", true, "They could last an hour."],
-      ["Lisa is described as a charismatic leader.", true, "She knows staff personally and communicates the goals."],
-      ["James disciplines employees strictly.", false, "He refuses to discipline them."],
-      ["James’s sales approach resembles Taylor’s Scientific Management.", true, "Financial rewards and productivity."],
-      ["Experienced stylists support aggressive selling.", false, "They think service should come first."],
-      ["The Issue 3 recommendation is to reward only the highest sales figures.", false, "Use a balanced system including customer satisfaction and service quality."],
-      ["The Issue 1 recommendation is democratic management with clear agendas.", true, "Plus specific decisions and allocated responsibilities."]
+      ["Daniel consults employees before making major decisions.", false, "He makes all decisions without consulting the employees involved in daily operations."],
+      ["Daniel reprimands employees for mistakes even in front of visitors.", true, "This causes fear and anxiety."],
+      ["Daniel focuses on the farm park’s long-term strategic goals.", false, "He focuses on short-term goals and procedures."],
+      ["Daniel’s background is in managing local tourist attractions.", true, "That is why the Rutherfords hired him."],
+      ["Employees feel confident suggesting improvements to Daniel.", false, "They are scared of being severely reprimanded."],
+      ["The Rutherfords decided to leave all decisions about the farm park to Daniel.", true, "They focus on farming the land."],
+      ["A recommendation for Issue 1 is a more democratic, consultative style.", true, "The competing farm park shows collaborative working."]
     ],
     a2: [
-      ["Stone Stylists can deliver hair extensions with all current staff.", false, "Some employees cannot provide them."],
-      ["The Leeds competitor has a link with a local academy.", true, "Stone Stylists should consider something similar."],
-      ["Several holidays were approved in the week before Christmas.", true, "It caused cancelled appointments."],
-      ["Competitors open on Sundays and later on weekdays.", true, "Some customers have moved to them."],
-      ["Quarterly monitoring and annual reviews are recommended for performance management.", true, "Following the Leeds salon chain."],
-      ["Training has no drawbacks.", false, "It costs money and staff are unavailable."],
-      ["HR planning means the correct number of staff, with the correct skills, at the correct times.", true, "The three ‘corrects’."]
+      ["Employees at the farm park are paid more than the National Minimum Wage.", false, "They are paid the National Minimum Wage."],
+      ["The farm park offers opportunities for advancement.", false, "The work is regular, but it offers no advancement or additional benefits."],
+      ["The farm park runs regular social and team-building events.", false, "There are none."],
+      ["The farm park provides a shuttle from the nearest train station.", false, "No shuttle or transport is provided, so employees created an informal car share."],
+      ["Agency staff were often given little training.", true, "They also had little customer service experience."],
+      ["Daniel gave permanent staff plenty of notice about longer hours.", false, "He often asked them to work longer hours without letting them know in advance."],
+      ["The competing farm park has several motivators to support employee retention.", true, "It also has development opportunities and a clear training plan."],
+      ["Training has no drawbacks.", false, "It costs money and takes time."]
     ],
     theory: [
       ["Herzberg says hygiene factors prevent dissatisfaction.", true, "Motivators encourage motivation."],
-      ["Recognition and responsibility are Herzberg motivators.", true, "So is achievement."],
-      ["Taylor’s theory focuses on recognition and responsibility.", false, "Taylor focuses on financial rewards and productivity."],
+      ["Advancement and recognition are Herzberg motivators.", true, "So are achievement and responsibility."],
+      ["Pay and working conditions are Herzberg motivators.", false, "They are hygiene factors."],
       ["Off-the-job training means learning while working.", false, "That is on-the-job training."],
-      ["A Training Needs Analysis finds the gap between existing and required skills.", true, "TNA."]
+      ["A Training Needs Analysis finds the gap between existing and required skills.", true, "TNA."],
+      ["An autocratic leader consults employees before deciding.", false, "That is a democratic leader."],
+      ["Lack of social events is a Maslow social (belonging) need issue.", true, "Staff cannot build friendships at work."]
     ],
     tech: [
-      ["You can score well by describing theories without applying them.", false, "Apply them to Stone Stylists."],
+      ["You can score well by describing theories without applying them.", false, "Apply them to Rutherford Farm Park."],
       ["Every recommendation needs a drawback.", true, "Plus how it works and why it helps."],
       ["You should use actual figures rather than just saying things decreased.", true, "Say exactly how much."],
       ["You only need to link to the business goals in the conclusion.", false, "Link throughout."]
@@ -209,22 +239,23 @@ window.EXAM = {
   pairs: [
     { cat: "a1", ask: "Which Activity 1 issue is this?", back: "Which description matches <b>{name}</b>?",
       items: [
-        ["Issue 1: James’s leadership and appointment", "Lisa’s son, made Operations Manager in 2023 with no hairdressing experience, running hour-long meetings that decide nothing", "Recommend structured democratic management.", "Think of who was promoted and how he runs meetings."],
-        ["Issue 2: Poor employee performance and motivation", "Staff leave early, take personal calls on the floor and are absent without notice, but James will not discipline anyone", "Apply Herzberg; recommend monitoring, feedback, fair discipline and recognition.", "Behaviour that goes unchallenged."],
-        ["Issue 3: Sales targets and business decisions", "Daily targets, scripted conversations, a weekly top-seller noticeboard and prizes, followed by customer complaints", "Apply Taylor; recommend a balanced performance system.", "Pressure to sell."]
+        ["Issue 1: Top-down decision making", "Daniel decides staffing levels, event schedules and promotions for Christmas without consulting his team, so employees feel excluded", "Recommend a more democratic, consultative style.", "Think of who is asked before decisions are made."],
+        ["Issue 2: Low tolerance for mistakes", "Daniel reprimands employees in front of colleagues and visitors, so staff fear taking the initiative or suggesting improvements", "Recommend private, constructive feedback and a learning culture.", "Think of how staff are corrected."],
+        ["Issue 3: Short-term, procedure-led focus", "Daniel concentrates on tasks, procedures and short-term goals and ignores the strategic goals while satisfaction and profit fall", "Recommend linking management to the four goals.", "Tasks over strategy."]
       ] },
     { cat: "a2", ask: "Which Activity 2 HR issue is this?", back: "Which description matches <b>{name}</b>?",
       items: [
-        ["Performance management", "Early leavers, personal calls and absence without notice, with satisfaction down to 72% and absenteeism up to 16%", "Recommend quarterly monitoring and annual reviews.", "The figures prove it."],
-        ["Training and development", "Hair extensions and beauty treatments launched without enough qualified staff", "Recommend a TNA and appropriate training.", "A skills gap."],
-        ["HR planning and flexibility", "Holidays approved without checking cover, cancelled pre-Christmas appointments, and rivals open Sundays and later", "Recommend HR planning, an IT staffing system and flexible shifts.", "Right people, right time."]
+        ["Motivation and retention", "National Minimum Wage, no advancement, no social events and an ill-equipped staffroom, with turnover at 71% and satisfaction at 23%", "Recommend motivators, development and better facilities.", "Why staff are leaving."],
+        ["Recruitment, agency staff and training", "Under-trained agency staff with little customer service experience in busy periods, leading to visitor complaints", "Recommend a clear training plan and induction.", "Skills at peak times."],
+        ["Workforce planning, shifts and travel", "Longer hours with no notice, exhausted permanent staff and a remote site with no shuttle from the train station", "Recommend HR planning, advance notice and travel support.", "Right people, right time, able to get there."]
       ] },
     { cat: "theory", ask: "Which theory or style does this describe?", back: "Which description matches <b>{name}</b>?",
       items: [
-        ["Charismatic leadership (Lisa)", "Knows employees personally, develops them individually and communicates the business goals", "Lisa’s style.", "Personal appeal."],
-        ["Democratic management (recommended for James)", "Structured consultation with clear agendas, specific decisions and allocated responsibilities, involving experienced stylists", "The Issue 1 recommendation.", "Involving people in decisions."],
-        ["Taylor’s Scientific Management", "Importance placed on financial rewards and productivity, like daily targets, scripts and prizes for top sellers", "Resembles James’s sales system.", "Pay and output."],
-        ["Herzberg’s Two-Factor Theory", "Hygiene factors prevent dissatisfaction; motivators such as recognition, responsibility and achievement drive motivation", "Use in Issues 2 and 3.", "Two kinds of factor."]
+        ["Autocratic leadership (Daniel)", "The leader makes all the decisions without consulting employees", "Daniel’s style.", "One person decides."],
+        ["Democratic leadership (recommended for Daniel)", "Employees are consulted and involved in decisions, as at the competing farm park", "The Issue 1 recommendation.", "Involving people in decisions."],
+        ["Taylor’s Scientific Management", "Emphasis on efficiency, set procedures, close control and financial rewards to raise productivity", "Resembles Daniel’s focus on procedures.", "Controlled and procedural."],
+        ["Herzberg’s Two-Factor Theory", "Hygiene factors prevent dissatisfaction; motivators such as achievement, recognition and advancement drive motivation", "Use for pay, staffroom, incentives and advancement.", "Two kinds of factor."],
+        ["Maslow’s Hierarchy of Needs", "Needs rise from physiological and safety to social, esteem and self-actualisation; unmet social and esteem needs leave staff unhappy", "Use for social events and feeling undervalued.", "A pyramid of needs."]
       ] },
     { cat: "theory", ask: "Which HR term is this?", back: "Which definition matches <b>{name}</b>?",
       items: [
@@ -232,69 +263,71 @@ window.EXAM = {
         ["On-the-job training", "Employees learn while working", "", "Learning at work."],
         ["Off-the-job training", "Employees attend external training courses", "", "Learning elsewhere."],
         ["Human resource planning", "Making sure the business has the right number of employees, with the right skills, available at the right times", "", "Three rights."],
-        ["Flexible shift patterns", "Negotiated working patterns such as voluntary Sunday and evening shifts", "", "Adjusting hours."]
+        ["Labour turnover", "The percentage of employees who leave and have to be replaced", "", "Staff leaving."]
       ] },
     { cat: "recs", ask: "Which recommendation has this drawback?", back: "What is the drawback of <b>{name}</b>?",
       items: [
-        ["Structured democratic management (Activity 1)", "Consulting employees takes time, though it should improve decisions, support and efficiency", "", "Time."],
-        ["Monitoring, feedback and fair discipline (Activity 1)", "Stricter management could initially damage relationships with staff used to Lisa’s personal leadership", "", "Relationships."],
-        ["A balanced performance system (Activity 1)", "Sales may grow more slowly at first, but customer loyalty brings longer-term benefits", "", "Short-term versus long-term."],
-        ["Training Needs Analysis and training (Activity 2)", "Training costs money and staff are unavailable while training, but it is an investment in the future workforce", "", "Money and availability."],
-        ["HR planning, IT staffing system and flexible shifts (Activity 2)", "Staff may resist new patterns and extra staffing costs could hurt profit, but better hours and fewer cancellations should lift satisfaction and retention", "", "Resistance and cost."]
+        ["More democratic, consultative decision making (Activity 1)", "Consulting takes time and Daniel may find it hard to give up control, though decisions and employee support should improve", "", "Time and control."],
+        ["Private, constructive feedback instead of public reprimands (Activity 1)", "Daniel needs coaching to change and standards could slip if feedback is not handled well, though staff confidence and initiative should grow", "", "Daniel must change."],
+        ["Linking management to the four goals (Activity 1)", "It takes management time to set up and Daniel may resist leaving his routine, though decisions will support long-term success", "", "Time and resistance."],
+        ["Motivators, incentives and development (Activity 2)", "It costs money while profit is falling, though it should raise satisfaction and cut turnover", "", "Money."],
+        ["A training plan and trained seasonal staff (Activity 2)", "It costs time and money before peak periods and some seasonal staff may not stay, though service quality should improve", "", "Cost and time."],
+        ["HR planning, advance notice and travel support (Activity 2)", "Planning takes time and a shuttle costs money and not all staff would use it, though exhaustion and recruitment problems should ease", "", "Time and cost."]
       ] },
-    { cat: "recs", ask: "Which Leeds-inspired recommendation solves this problem?", back: "Which problem does <b>{name}</b> solve?",
+    { cat: "recs", ask: "Which recommendation, inspired by the competing farm park, solves this problem?", back: "Which problem does <b>{name}</b> solve?",
       items: [
-        ["Quarterly monitoring and annual performance reviews", "Ineffective performance management: early leavers and absence without discipline", "Leeds salon chain’s example.", "Performance."],
-        ["A partnership with a local hairdressing and beauty academy", "A skills gap: services advertised without qualified staff", "Leeds competitor already has one.", "Training."],
-        ["An IT staffing system", "Holidays approved without checking cover, leading to cancelled appointments", "Similar to the Leeds competitor.", "Planning."]
+        ["Collaborative working between management and employees", "Employees excluded from decisions such as the Christmas planning", "Seen at the competing farm park.", "Decisions."],
+        ["Several motivators to support retention", "National Minimum Wage, no incentives or benefits and turnover of 71%", "Seen at the competing farm park.", "Retention."],
+        ["Worker development opportunities and a clear training plan", "No advancement for staff and under-trained agency staff delivering poor customer engagement", "Seen at the competing farm park.", "Development and skills."]
       ] }
   ],
 
   /* ---------- SPOT THE FAKE ---------- */
   fake: [
-    { topic: "Stone Stylists’ business goals",
-      true: ["Become the number one hair salon and barbershop in Sheffield", "Achieve a 10% net profit margin", "Improve client retention to 90%"],
-      false: ["Achieve a 15% net profit margin", "Improve client retention to 95%", "Become the number one salon in Leeds", "Open on Sundays"] },
-    { topic: "James and his appointment",
-      true: ["He was appointed Operations Manager in 2023", "He had no hairdressing industry experience", "He previously worked in retail management", "His daily meetings can last an hour"],
-      false: ["He was appointed Operations Manager in 2021", "He had ten years of hairdressing experience", "His daily meetings were short and decisive", "He came from the Leeds salon chain"] },
-    { topic: "performance and discipline",
-      true: ["Staff leave shifts early", "Staff take personal calls on the salon floor", "Staff are absent without notice", "James believes in a culture of family and loyalty"],
-      false: ["James disciplines staff immediately", "Staff arrive too early", "Absence is always reported in advance", "Lisa refuses to discipline anyone"] },
-    { topic: "James’s sales system",
-      true: ["Daily sales targets", "Scripted conversations", "A weekly noticeboard of top sellers", "Prizes for the highest sellers"],
-      false: ["Prizes for the highest customer satisfaction", "A monthly customer survey", "No sales targets at all", "A weekly noticeboard of customer complaints"] },
+    { topic: "Rutherford Farm Park’s business goals",
+      true: ["Achieve above 90% customer satisfaction", "Achieve at least 70% employee satisfaction", "Keep labour turnover to a maximum of 20%", "Achieve a 10% net profit margin"],
+      false: ["Achieve 100% customer satisfaction", "Achieve at least 90% employee satisfaction", "Keep labour turnover to a maximum of 35%", "Achieve a 15% net profit margin", "Open a second farm park"] },
+    { topic: "Daniel Smith",
+      true: ["He was hired as the farm park manager", "His background is in managing local tourist attractions", "He makes all decisions without consulting employees", "He reprimands employees even in front of visitors"],
+      false: ["He was hired as a farm hand", "His background is in farming", "He consults employees on all decisions", "He reprimands employees only in private"] },
+    { topic: "working conditions at the farm park",
+      true: ["Employees are paid the National Minimum Wage", "There are no social events or team-building activities", "Employees have asked for a fridge, a microwave and a toaster", "Employees have created an informal car share scheme"],
+      false: ["Employees are paid above the National Minimum Wage", "There are regular social events", "Employees have been given a fridge, a microwave and a toaster", "The farm park provides a shuttle from the nearest train station"] },
+    { topic: "busy periods at the farm park",
+      true: ["Agency staff were used during school holidays and Christmas", "Agency staff received little training", "Permanent staff were asked to work longer hours without notice", "Visitors complained about poor communication"],
+      false: ["Agency staff received extensive training", "Permanent staff were given weeks of notice for longer hours", "Visitors complained about high ticket prices", "Agency staff were used only in the summer"] },
+    { topic: "the competing farm park",
+      true: ["It has collaborative working between management and employees", "It has several motivators to support employee retention", "It has worker development opportunities", "It has a clear training plan"],
+      false: ["It has a strict top-down communication style", "It has no incentives for employees", "It provides training only for managers", "It has lower visitor satisfaction than Rutherford Farm Park"] },
     { topic: "Herzberg’s Two-Factor Theory",
-      true: ["Hygiene factors prevent dissatisfaction", "Recognition is a motivator", "Responsibility is a motivator", "Achievement is a motivator"],
-      false: ["Hygiene factors create motivation", "Financial rewards are the only motivator", "Motivators prevent dissatisfaction", "It was designed for retail only"] },
+      true: ["Hygiene factors prevent dissatisfaction", "Recognition is a motivator", "Advancement is a motivator", "Achievement is a motivator"],
+      false: ["Hygiene factors create motivation", "Financial rewards are the only motivator", "Motivators prevent dissatisfaction", "It was designed for farming only"] },
+    { topic: "the 2026 figures",
+      true: ["Labour turnover was 71%", "Labour satisfaction was 23%", "Labour absenteeism was 18%", "Sales revenue was £295,421", "Profit was £15,385", "Customer satisfaction was 70%"],
+      false: ["Labour turnover was 52%", "Labour satisfaction was 42%", "Labour absenteeism was 13%", "Profit was £26,582", "Customer satisfaction was 89%"] },
     { topic: "the 2024 figures",
-      true: ["Employee satisfaction was 72%", "Absenteeism was 16%", "Client retention was 68%", "Revenue was £1.5 million", "Net profit was £123,000"],
-      false: ["Absenteeism was 11%", "Client retention was 82%", "Net profit was £207,000", "Employee satisfaction was 90%", "Revenue was £2.1 million"] },
-    { topic: "the 2022 figures",
-      true: ["Employee satisfaction was 100%", "Absenteeism was 4%", "Client retention was 92%", "Revenue was £2.2 million", "Net profit was £240,000", "There were 80 employees"],
-      false: ["Employee satisfaction was 98%", "Absenteeism was 11%", "Client retention was 82%", "Net profit was £207,000", "There were 70 employees"], lv: 3 },
-    { topic: "training recommendations",
-      true: ["Conduct a Training Needs Analysis", "Use on-the-job or off-the-job training", "Consider a partnership with a local academy", "Drawback: training costs money"],
-      false: ["Dismiss staff who lack skills", "Stop offering beauty treatments", "Training has no drawbacks", "Avoid external courses entirely"] },
-    { topic: "HR planning recommendations",
-      true: ["Use an IT staffing system", "Monitor holiday requests and absences", "Negotiate flexible shift patterns", "Consider voluntary Sunday and evening shifts"],
-      false: ["Ban all holiday requests", "Close on Sundays permanently", "Make Sunday shifts compulsory without discussion", "Reduce opening hours"] },
+      true: ["Labour turnover was 35%", "Labour satisfaction was 65%", "Labour absenteeism was 10%", "Sales revenue was £334,311", "Profit was £32,321", "Customer satisfaction was 95%"],
+      false: ["Labour turnover was 52%", "Labour satisfaction was 42%", "Labour absenteeism was 18%", "Sales revenue was £302,429", "Customer satisfaction was 89%"], lv: 3 },
+    { topic: "recommendations for the farm park",
+      true: ["Offer development opportunities and a clear training plan", "Give staff advance notice of longer hours", "Consider a shuttle or a formal car share", "Provide the staffroom equipment staff asked for"],
+      false: ["Replace all permanent staff with agency workers", "Reprimand mistakes publicly", "Remove all social events", "Stop all training for seasonal staff"] },
     { topic: "exam technique",
-      true: ["Use actual figures", "Link back to a business goal", "Apply theories to Stone Stylists", "Give a drawback for every recommendation"],
+      true: ["Use actual figures", "Link back to a business goal", "Apply theories to Rutherford Farm Park", "Give a drawback for every recommendation"],
       false: ["Only describe the theory", "Write a general business essay", "Skip the drawbacks", "Avoid using figures"] }
   ],
 
   /* ---------- REVISION NOTES (shown on the Notes page) ---------- */
   notes: [
-    { title: "The exam", items: ["3 hours · 88 marks · two activities of 44 marks each", "Activity 1: <b>report</b> on management and leadership (for your manager to give to Lisa)", "Activity 2: <b>presentation with speaker notes</b> on HR management (for Lisa) — 5 slides: intro, 3 issues, conclusion", "Goals: #1 salon and barbershop in Sheffield · 10% net profit margin · 90% client retention"] },
-    { title: "Activity 1 – three issues", items: [
-      "<b>1. James’s leadership and appointment</b> – son of Lisa, no hairdressing experience, hour-long meetings with no decisions. Lisa is charismatic. → <b>Structured democratic management</b>, build industry knowledge, involve experienced stylists. Drawback: consulting takes time.",
-      "<b>2. Poor performance and motivation</b> – early leaving, personal calls, absence; James won’t discipline (‘family’ culture). Theory: <b>Herzberg</b>. → monitoring, feedback, fair discipline, plus recognition. Drawback: could damage relationships at first.",
-      "<b>3. Sales targets and decisions</b> – daily targets, scripts, noticeboard, prizes (<b>Taylor</b>); stylists uncomfortable; complaints. → balanced system: customer satisfaction, service quality, appropriate product sales (+ Herzberg recognition and responsibility). Drawback: sales may grow more slowly at first."] },
-    { title: "Activity 2 – three HR issues", items: [
-      "<b>1. Performance management</b> – satisfaction 72%, absenteeism 16%. → quarterly monitoring and annual reviews (Leeds salon chain), feedback, individual targets, rewards. <i>Suggested drawback (not in your script): needs management time and staff may feel monitored.</i>",
-      "<b>2. Training and development</b> – extensions and beauty treatments without skills. → <b>TNA</b>, on/off-the-job training, academy partnership (Leeds competitor). Drawback: cost and staff unavailable.",
-      "<b>3. HR planning and flexibility</b> – holidays approved before Christmas, rivals open Sundays and later, shifts not agreed. → HR planning, IT staffing system, flexible shifts (voluntary Sunday/evening). Drawback: resistance and extra costs."] },
-    { title: "Answer formula", items: ["Problem → Evidence → Theory → Business impact → Recommendation → Drawback", "Use exact figures · link to a goal · apply theory to Stone Stylists · every recommendation: how it works, why it helps, drawback"] }
+    { title: "The exam", items: ["3 hours · 88 marks · two activities of 44 marks each", "Set task brief: you are a researcher for a management consultancy contracted by Rutherford Farm Park. Your line manager advises about six hours of preparation and will contact you with the tasks", "Activity 1: <b>report</b> on management and leadership", "Activity 2: <b>presentation with speaker notes</b> on HR management: 5 slides (intro, 3 issues, conclusion)", "Goals: above 90% customer satisfaction · at least 70% employee satisfaction · labour turnover at most 20% · 10% net profit margin"] },
+    { title: "The story in brief", items: ["Working farm in the North East of England, established over 100 years ago by the Rutherfords. Rising costs caused financial pressure, so three years ago they diversified into a family farm park (soft play, cafe, petting farm, school trips, children’s parties) with large capital investment", "Lacking expertise, they hired <b>Daniel Smith</b> (tourist attraction management background) and left all farm park decisions to him", "Since then: turnover up from 35% to 71%, labour satisfaction down from 65% to 23%, absenteeism up from 10% to 18%, customer satisfaction down from 95% to 70%, profit down from £32,321 to £15,385", "A visit to a competing farm park showed collaborative working, motivators for retention, development opportunities and a clear training plan"] },
+    { title: "Activity 1 – three management issues (suggested)", items: [
+      "<b>1. Top-down decision making</b> – Daniel decided Christmas staffing, events and promotions without consulting staff. Autocratic style. → <b>more democratic, consultative style</b>. Drawback: consulting takes time and Daniel may resist giving up control.",
+      "<b>2. Low tolerance for mistakes</b> – public reprimands cause fear, so staff avoid initiative and suggestions. → private, constructive feedback and a learning culture. Drawback: Daniel needs coaching and standards could slip if handled badly.",
+      "<b>3. Short-term, procedure-led focus</b> – tasks and policies matter more than the four strategic goals (compare <b>Taylor</b>). → link management to the goals with targets and reviews. Drawback: takes management time and Daniel may resist."] },
+    { title: "Activity 2 – three HR issues (suggested)", items: [
+      "<b>1. Motivation and retention</b> – National Minimum Wage, incentives stopped, no advancement, no social events, poor staffroom; turnover 71%, satisfaction 23%. Theory: <b>Herzberg</b> (hygiene and motivators) and <b>Maslow</b> (social and esteem). → motivators, development, recognition, social events, staffroom equipment. Drawback: cost while profit is falling.",
+      "<b>2. Recruitment, agency staff and training</b> – agency staff with little training and customer service experience, complaints about communication, behaviour and knowledge. → training plan, induction, recruit and train seasonal staff early (<b>TNA</b>, on and off-the-job). Drawback: cost and time before peak periods.",
+      "<b>3. Workforce planning, shifts and travel</b> – longer hours with no notice, exhausted staff, remote site, no shuttle. → HR planning, advance notice, travel support (formal car share, shuttle, shifts matched to transport). Drawback: planning time and cost."] },
+    { title: "Answer formula", items: ["Problem → Evidence → Theory → Business impact → Recommendation → Drawback", "Use exact figures · link to a goal · apply theory to Rutherford Farm Park · every recommendation: how it works, why it helps, drawback", "The issues and recommendations above are suggestions built from the case study, not a mark scheme. Check them against the wording of the actual tasks when they arrive"] }
   ]
 };
