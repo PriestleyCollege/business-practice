@@ -199,7 +199,7 @@
     $$("[data-p]", m.el).forEach(b => b.onclick = () => { m.close(); setPrivacy(b.dataset.p === "1"); });
   }
   const visCard = () => !AUTH
-    ? `<div class="card visc"><div><b>Want to be on the leaderboard?</b><p class="tag">Make a free account. Pick <b>Private</b> and nobody sees you, you can still track your rank.</p></div><button class="btn" data-go="auth">Create account</button></div>`
+    ? `<div class="card visc nb"><button class="btn" data-go="auth">Create account</button><small class="tag">Saves your answers and carries them to any device, and you can install the app from Settings.</small></div>`
     : `<div class="card visc ${AUTH.priv ? "p" : "u"}"><div><b>${AUTH.priv ? ic("lock", 16) + " You’re private" : ic("globe", 16) + " You’re public"}</b><p class="tag">${AUTH.priv ? "Hidden from every leaderboard. Nobody can see your username or scores." : "Your username and stats are listed on the leaderboard."}</p></div><button class="btn ghost" id="flip">${AUTH.priv ? "Go public" : "Go private"}</button></div>`;
 
   function go(v) { view = v; R = null; clr(); render(); window.scrollTo(0, 0); }
@@ -278,8 +278,26 @@
   /* ---------- settings and accessibility (stored on this device, and a few bytes on your account) ---------- */
   const THEMES = [["dark", "Dark", "#101317", "#191d23", "#ffd23f"], ["light", "Light", "#e8ebee", "#f8f9fa", "#12161c"], ["paper", "Warm paper", "#f1e9db", "#fffaf0", "#e8a400"], ["ocean", "Ocean", "#0a1520", "#19304a", "#5cc8ff"], ["forest", "Forest", "#0d140f", "#1e2d24", "#7be0a0"], ["rose", "Rose", "#150e13", "#2b1f28", "#ff8fb8"], ["contrast", "High contrast", "#000000", "#ffffff", "#ffee00"], ["auto", "Match device", "#101317", "#e8ebee", "#ffd23f"]];
   const toggle = (id, label, desc, on) => `<label class="sw"><span><b>${label}</b><small class="tag">${desc}</small></span><input type="checkbox" id="${id}" ${on ? "checked" : ""}><i></i></label>`;
+  /* PIN handling. The server needs a password of 8+ characters, so a 5-digit PIN is sent as "bp-pin-" + PIN.
+     NEVER change that prefix once people have accounts, or they will be locked out.
+     Anything that is not exactly 5 digits is sent unchanged, so older accounts with long passwords still work. */
+  const pinPw = v => /^\d{5}$/.test(v) ? "bp-pin-" + v : v;
+  const pinMsg = m => String(m || "").replace(/password/gi, "PIN");
+  const WEAK_PIN = /^(\d)\1{4}$|^(01234|12345|23456|34567|45678|56789|67890|54321|43210|98765|09876|13579|24680|12321|12121|10101|00001|11122|12312)$/;
+  const pinProblem = v => !/^\d{5}$/.test(v) ? "Your PIN must be exactly 5 digits." : WEAK_PIN.test(v) ? "That PIN is too easy to guess. Avoid repeats and runs like 12345." : "";
+  function installCard() {
+    const done = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
+    const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    let inner;
+    if (done) inner = '<p class="tag">✓ You’re using the installed app.</p>';
+    else if (window.__bip) inner = '<p class="tag">Add this to your home screen so it opens like an app, full screen and ready to use offline.</p><button class="btn" id="inst">Install app</button>';
+    else if (ios) inner = '<p class="tag">On iPhone or iPad: tap the <b>Share</b> button in Safari, then <b>Add to Home Screen</b>.</p>';
+    else inner = '<p class="tag">Open your browser’s menu and choose <b>Install app</b> or <b>Add to Home Screen</b>.</p>';
+    return `<div class="card"><h2>Install the app</h2>${inner}</div>`;
+  }
   function settingsPanel(el, full) {
-    el.innerHTML = `<div class="card infob">${ic("info", 18)}<div><b>Make it yours</b><p class="tag">Pick colours and comfort options. ${AUTH ? "They’re saved to your account (a few bytes), so they follow you to any device." : "They’re saved on this device. Make an account and they’ll follow you anywhere."}</p></div></div>`
+    el.innerHTML = ""
+      + installCard()
       + `<div class="card"><h2>Colours</h2><div class="themes" role="radiogroup" aria-label="Colour theme">${THEMES.map(([k, n, a, b, c]) => `<button class="th" role="radio" aria-checked="${UI.t === k}" data-th="${k}"><span class="pv" style="background:${a}"><i style="background:${b}"></i><i style="background:${c}"></i></span><span class="n">${n}</span></button>`).join("")}</div></div>`
       + `<div class="card"><h2>Accessibility</h2><b>Text size</b><div class="seg3" role="radiogroup" aria-label="Text size">${["Normal", "Large", "Larger"].map((n, i) => `<button role="radio" aria-checked="${UI.z === i}" data-z="${i}">${n}</button>`).join("")}</div>`
       + toggle("u-rm", "Reduce motion", "Stops animations and transitions.", UI.rm) + toggle("u-rb", "Reduce blur and transparency", "Solid backgrounds instead of frosted glass.", UI.rb) + toggle("u-ef", "Easy-read font", "Wider letter and line spacing in a plain, clear font.", UI.ef) + toggle("u-cb", "Colour-blind friendly colours", "Blue and orange instead of green and red for right and wrong. Answers also get a ✓ or ✗.", UI.cb) + `</div>`
@@ -288,6 +306,8 @@
     $$("[data-th]", el).forEach(b => b.onclick = () => { setUI({ t: b.dataset.th }); mark("[data-th]", "th", UI.t); });
     $$("[data-z]", el).forEach(b => b.onclick = () => { setUI({ z: +b.dataset.z }); mark("[data-z]", "z", UI.z); });
     [["u-rm", "rm"], ["u-rb", "rb"], ["u-ef", "ef"], ["u-cb", "cb"]].forEach(([id, k]) => $("#" + id, el).onchange = e => setUI({ [k]: e.target.checked ? 1 : 0 }));
+    const ib = $("#inst", el);
+    if (ib) ib.onclick = () => { const p = window.__bip; if (!p) return; p.prompt(); p.userChoice.then(() => { window.__bip = null; settingsPanel(el, full); }).catch(() => {}); };
     if (full) {
       $("#sh", el).onchange = e => { S.hints = e.target.checked; save(); };
       $("#sp", el).onchange = e => { S.plain = !e.target.checked; document.body.classList.toggle("plain", S.plain); save(); };
@@ -333,19 +353,19 @@
       + prest
       + `<div class="card"><h2>Settings</h2><p class="tag">Colours, text size, reduce motion, hints, exam date and weekly goal.</p><button class="btn ghost" data-go="settings">${ic("gear", 16)} Settings and accessibility</button></div>`
       + `<div class="card"><h2>Your stats</h2><div class="stats3"><div><b>${fmt(Math.max(S.a || 0, S.n))}</b><small>answered</small></div><div><b>${fmt(S.n)}</b><small>correct</small></div><div><b>${S.best}</b><small>best streak</small></div><div><b>${S.pf}</b><small>perfect rounds</small></div><div><b>${mastered(Q)}/${Q.length}</b><small>mastered</small></div><div><b>${S.mk || "–"}${S.mk ? "%" : ""}</b><small>best mock</small></div><div><b>${S.ds}</b><small>daily streak</small></div></div><button class="btn ghost" id="bdg">Badges ${Object.keys(S.ach).length}/${BD.length}</button></div>`
-      + (AUTH ? `<div class="card"><h2>Account</h2><div class="row"><button class="btn ghost" id="cpw">Change password</button><button class="btn ghost" id="lo">Log out</button></div><details><summary>What’s stored about you</summary><p class="tag">Your username, a scrambled copy of your password (never the password itself), your quiz progress and whether you’re public or private. No email, real name or location. Private accounts never appear on any leaderboard.</p></details><button class="linkbtn danger" id="del">Delete my account and data</button></div>` : "")
+      + (AUTH ? `<div class="card"><h2>Account</h2><div class="row"><button class="btn ghost" id="cpw">Change PIN</button><button class="btn ghost" id="lo">Log out</button></div><details><summary>What’s stored about you</summary><p class="tag">Your username, a scrambled copy of your PIN (never the PIN itself), your quiz progress and whether you’re public or private. No email, real name or location. Private accounts never appear on any leaderboard.</p></details><button class="linkbtn danger" id="del">Delete my account and data</button></div>` : "")
       + `<div class="card"><h2>Backup</h2><p class="tag">Copy your progress as text, or paste a code to restore it.</p><div class="row"><button class="btn ghost" id="bak">Backup or restore</button></div></div>`;
     $("#bdg").onclick = () => go("badges"); $("#bak").onclick = backup;
     if ($("#pre")) $("#pre").onclick = async () => { if (await ask("Prestige?", "Your XP and mastery reset. You keep a star, +10% XP and a streak shield.", "Prestige")) { S.pr++; S.xp = 0; S.box = {}; chk(); save(); toast("Prestige " + S.pr + ". Your star is on the leaderboard."); render(); } };
     if (AUTH) { $("#lo").onclick = logout; $("#cpw").onclick = pwSheet; $("#del").onclick = delSheet; }
   }
   function pwSheet() {
-    const m = modal({ title: "Change password", body: `<label class="fd">Current password<input id="o" type="password" autocomplete="current-password"></label><label class="fd">New password (8+ characters)<input id="n" type="password" autocomplete="new-password"></label><div class="err" id="er" hidden></div>`, actions: [{ label: "Cancel", cls: "ghost" }, { label: "Change password", fn: () => {} }] });
-    const b = $$("[data-a]", m.el)[1]; b.onclick = async e => { e.stopImmediatePropagation(); try { const j = await api("/password", { method: "POST", body: { old: $("#o", m.el).value, new: $("#n", m.el).value } }); AUTH.token = j.token; write(AK, AUTH); m.close(); toast("Password changed."); } catch (e) { const er = $("#er", m.el); er.hidden = false; er.textContent = e.message; } };
+    const m = modal({ title: "Change PIN", body: `<label class="fd">Current PIN<input id="o" type="password" autocomplete="current-password" maxlength="72"></label><label class="fd">New PIN (5 digits)<input id="n" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" maxlength="5"></label><div class="err" id="er" hidden></div>`, actions: [{ label: "Cancel", cls: "ghost" }, { label: "Change PIN", fn: () => {} }] });
+    const b = $$("[data-a]", m.el)[1]; b.onclick = async e => { e.stopImmediatePropagation(); try { const np = $("#n", m.el).value, bad = pinProblem(np); if (bad) throw new Error(bad); const j = await api("/password", { method: "POST", body: { old: pinPw($("#o", m.el).value), new: pinPw(np) } }); AUTH.token = j.token; write(AK, AUTH); m.close(); toast("PIN changed."); } catch (e) { const er = $("#er", m.el); er.hidden = false; er.textContent = pinMsg(e.message); } };
   }
   function delSheet() {
-    const m = modal({ title: "Delete your account?", body: `<p>This permanently deletes your account, progress and leaderboard entries from the server. It can’t be undone.</p><label class="fd">Enter your password to confirm<input id="p" type="password" autocomplete="current-password"></label><div class="err" id="er" hidden></div>`, actions: [{ label: "Cancel", cls: "ghost" }, { label: "Delete everything", cls: "danger" }] });
-    $$("[data-a]", m.el)[1].onclick = async () => { try { await api("/delete", { method: "POST", body: { password: $("#p", m.el).value } }); m.close(); AUTH = null; S = fresh(); try { localStorage.removeItem(AK); localStorage.removeItem(KEY); } catch (e) {} toast("Account deleted."); go("home"); } catch (e) { const er = $("#er", m.el); er.hidden = false; er.textContent = e.message; } };
+    const m = modal({ title: "Delete your account?", body: `<p>This permanently deletes your account, progress and leaderboard entries from the server. It can’t be undone.</p><label class="fd">Enter your PIN to confirm<input id="p" type="password" autocomplete="current-password" maxlength="72"></label><div class="err" id="er" hidden></div>`, actions: [{ label: "Cancel", cls: "ghost" }, { label: "Delete everything", cls: "danger" }] });
+    $$("[data-a]", m.el)[1].onclick = async () => { try { await api("/delete", { method: "POST", body: { password: pinPw($("#p", m.el).value) } }); m.close(); AUTH = null; S = fresh(); try { localStorage.removeItem(AK); localStorage.removeItem(KEY); } catch (e) {} toast("Account deleted."); go("home"); } catch (e) { const er = $("#er", m.el); er.hidden = false; er.textContent = pinMsg(e.message); } };
   }
   function backup() {
     const m = modal({ wide: 1, title: "Backup or restore", body: `<p class="tag">Copy this code to save your progress, or paste a code below to restore it.</p><textarea class="in" id="out" readonly>${esc(JSON.stringify(S))}</textarea><textarea class="in" id="inp" placeholder="Paste a progress code here to restore"></textarea><div class="err" id="er" hidden></div>`, actions: [{ label: "Close", cls: "ghost" }, { label: "Copy code", fn: () => {} }, { label: "Restore", fn: () => {} }] });
@@ -359,21 +379,23 @@
   function authView(msg = "") {
     const n = authTab === "new";
     app.innerHTML = `<button class="linkbtn" data-go="home">Back</button><h1 class="pg">${n ? "Create your account" : "Log in"}</h1><div class="chips tabs"><button class="chip ${n ? "on" : ""}" data-at="new">Create account</button><button class="chip ${n ? "" : "on"}" data-at="in">Log in</button></div>`
-      + `<div class="card"><label class="fd">Username<input id="u" autocomplete="username" maxlength="16" autocapitalize="none" spellcheck="false" placeholder="3–16 letters, numbers, _"></label><label class="fd">Password<input id="p" type="password" autocomplete="${n ? "new-password" : "current-password"}" maxlength="72" placeholder="${n ? "8 or more characters" : ""}"></label><label class="chk"><input type="checkbox" id="sp"> Show password</label>`
+      + `<div class="card"><label class="fd">Username<input id="u" autocomplete="username" maxlength="16" autocapitalize="none" spellcheck="false" placeholder="3–16 letters, numbers, _"></label><label class="fd">PIN<input id="p" type="password" inputmode="numeric" autocomplete="${n ? "new-password" : "current-password"}" maxlength="${n ? 5 : 72}" placeholder="${n ? "5 digits" : "Your 5-digit PIN"}"></label><label class="chk"><input type="checkbox" id="sp"> Show PIN</label>${n ? `<p class="tag">Choose a PIN you don’t use anywhere else, and not your phone or bank PIN. Nobody can look it up for you, so remember it.</p>` : `<button class="linkbtn" type="button" id="oldpw">Older account with a longer password?</button>`}`
       + (n ? `<fieldset class="vis-pick"><legend>Who can see you on the leaderboard?</legend><label class="opt2"><input type="radio" name="vis" value="1" checked><span>${ic("lock", 20)}<b>Private</b><small>Hidden from everyone. You can still see where you’d rank.</small></span></label><label class="opt2"><input type="radio" name="vis" value="0"><span>${ic("globe", 20)}<b>Public</b><small>Your username and stats are listed on the leaderboard.</small></span></label><p class="tag">You can switch any time from the top bar. Your username is all anyone sees, so skip your real name if you’d rather. No email needed.</p></fieldset>` : "")
       + `<div class="err" id="er" ${msg ? "" : "hidden"}>${esc(msg)}</div><button class="btn big" id="go">${n ? "Create account" : "Log in"}</button></div><p class="tag center">Not ready? <button class="linkbtn" data-go="home">Keep playing as a guest</button></p>`;
     $$("[data-at]").forEach(b => b.onclick = () => { authTab = b.dataset.at; authView(); render_(); });
     $("#sp").onchange = e => { $("#p").type = e.target.checked ? "text" : "password"; };
+    const op = $("#oldpw"); if (op) op.onclick = () => { const f = $("#p"); f.inputMode = "text"; f.placeholder = "Your older password"; f.focus(); op.hidden = true; };
     const submit = async () => {
       const u = $("#u").value.trim(), p = $("#p").value, er = $("#er"), btn = $("#go"); er.hidden = true;
-      if (!u || !p) { er.hidden = false; er.textContent = "Enter a username and password."; return; }
+      if (!u || !p) { er.hidden = false; er.textContent = "Enter a username and PIN."; return; }
+      if (n) { const bad = pinProblem(p); if (bad) { er.hidden = false; er.textContent = bad; return; } }
       if (NET === "local" || NET === "offline") { await ping(); if (NET !== "online") { er.hidden = false; er.textContent = "Can’t reach the server right now. You can keep playing as a guest and sign in later."; return; } }
       btn.disabled = true; btn.textContent = "One moment…";
       try {
-        if (n) { const priv = $("input[name=vis]:checked").value === "1"; await enter("/register", { username: u, password: p, priv }); toast(priv ? "Account created. You’re private. Change it any time from the top bar." : "Account created. You’re public on the leaderboard."); }
-        else { await enter("/login", { username: u, password: p }); toast("Welcome back, " + AUTH.name + "."); }
+        if (n) { const priv = $("input[name=vis]:checked").value === "1"; await enter("/register", { username: u, password: pinPw(p), priv }); toast(priv ? "Account created. You’re private. Change it any time from the top bar." : "Account created. You’re public on the leaderboard."); }
+        else { await enter("/login", { username: u, password: pinPw(p) }); toast("Welcome back, " + AUTH.name + "."); }
         go("home");
-      } catch (e) { er.hidden = false; er.textContent = e.message; btn.disabled = false; btn.textContent = n ? "Create account" : "Log in"; }
+      } catch (e) { er.hidden = false; er.textContent = pinMsg(e.message); btn.disabled = false; btn.textContent = n ? "Create account" : "Log in"; }
     };
     $("#go").onclick = submit; $("#p").onkeydown = e => { if (e.key === "Enter") submit(); };
     $("#u").focus();

@@ -165,3 +165,5 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:600;font-size:.9rem}
 
 @media(max-width:430px){.brand{font-size:1rem;white-space:normal;line-height:1.05;text-align:left}.brand::before{flex:none}}
 @media(max-width:430px){.topr button,.topr .btn,.topr a{white-space:nowrap}.topr{flex:none}}
+
+.visc.nb{border-left-color:var(--hl)}.visc.nb .btn{flex:none}.visc.nb small{flex:1 1 180px;margin:0}
