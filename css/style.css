@@ -162,3 +162,6 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:600;font-size:.9rem}
 .th .pv i{height:62%}.th .pv i:last-child{height:38%}
 .brand{white-space:nowrap}
 @media(max-width:430px){.brand{font-size:1.1rem}.net span{display:none}.topr{gap:8px}}
+
+@media(max-width:430px){.brand{font-size:1rem;white-space:normal;line-height:1.05;text-align:left}.brand::before{flex:none}}
+@media(max-width:430px){.topr button,.topr .btn,.topr a{white-space:nowrap}.topr{flex:none}}

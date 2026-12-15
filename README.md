@@ -1,4 +1,4 @@
-# Business Practice (server edition)
+# Principles of Management (server edition)
 
 Revision game with accounts, private/public profiles, leaderboards, prestige, daily challenge, mock test and "beat a mate" duels.
 
@@ -21,3 +21,19 @@ Only `js/questions.js` changes (give it a new `id`). `node check.js` validates i
 
 ## Settings
 Gear button (top right, and the Me tab): colour themes (Dark default, Light, Warm paper, Ocean, Forest, Rose, High contrast, Match device), text size, reduce motion, reduce blur, easy-read font, colour-blind friendly colours. Stored on the device and, for logged-in players, as ~50 bytes on their account.
+
+## Current setup (Rutherford Farm Park paper)
+- Site: https://priestleycollege.github.io/business-practice/
+- Exam date is set in `js/questions.js` (`examDate`); Mock Test length is `timing: { mockN, mockMin }` in the same file.
+- Player progress is saved per exam `id`. Change the `id` for a new paper to put everyone back to level 1.
+
+## Reconnecting the site to the server
+The site finds the server through `server.json` (`{ "api": "https://<something>.trycloudflare.com/api" }`). It only needs fixing if the red dot next to "Sign in" appears or the console shows a failed `/api/ping`.
+
+1. Check the server itself: `systemctl status business-practice` (should say active). Restart only this service if needed: `sudo systemctl restart business-practice`. Do NOT use `pkill -f server.js` (other servers on the machine use the same file name).
+2. Check the tunnel link in `server.json` still works: open `<that address>/api/ping` in a browser. A short reply starting `{"ok":1` means it works.
+3. If it shows a Cloudflare error, the tunnel restarted and its address changed. Find the new address in the tunnel's log, for example:
+   `sudo journalctl -u <cloudflared service name> --no-pager | grep trycloudflare | tail -3`
+   (find the service name with `systemctl list-units | grep -i cloudflared`). The tunnel for this site is the one pointing at port 3100.
+4. Put the new address in `server.json` on GitHub, keeping `/api` on the end, and commit. The site updates in a minute or two.
+5. If the browser console says "CORS" or "Access-Control-Allow-Origin" while `/api/ping` works, the site address is not in the server's allowed list. Edit `Environment=ORIGIN=...` in `/etc/systemd/system/business-practice.service` (comma-separated, domain only, no path, e.g. `https://priestleycollege.github.io`), then `sudo systemctl daemon-reload && sudo systemctl restart business-practice`.
