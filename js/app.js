@@ -662,9 +662,13 @@
     if ($("#mpa")) $("#mpa").onclick = () => mpCall("again").then(j => mpApply(j, Date.now())).catch(e => toast(e.message, true));
     $("#mpl").onclick = () => mpLeave();
   }
-  const mpNameBox = k => `<label class="chk"><input type="checkbox" id="${k}x"> Use a different name for this room</label><div id="${k}w" hidden><label class="fd">Room name<input id="${k}n" maxlength="16" autocomplete="off" placeholder="3–16 letters or numbers"></label></div><p class="tag">You’ll appear as <b id="${k}a">${esc(AUTH.name)}</b>. ${AUTH.priv ? "You’re private on the leaderboards, but everyone in the room can see this name. " : ""}A different name only lasts for this room.</p>`;
-  const mpNameVal = k => $("#" + k + "x").checked ? $("#" + k + "n").value.trim() : "";
-  function mpNameWire(k) { $("#" + k + "x").onchange = e => { $("#" + k + "w").hidden = !e.target.checked; $("#" + k + "a").textContent = e.target.checked ? ($("#" + k + "n").value.trim() || AUTH.name) : AUTH.name; }; $("#" + k + "n").oninput = e => { $("#" + k + "a").textContent = e.target.value.trim() || AUTH.name; }; }
+  const mpNameBox = k => `<div class="mpnm"><div class="who"><small class="tag">Your name in this room</small><b id="${k}a">${esc(AUTH.name)}</b></div><button type="button" class="btn ghost" id="${k}x" aria-expanded="false">Change name</button></div><div id="${k}w" hidden><label class="fd">Name for this room<input id="${k}n" maxlength="16" autocomplete="off" placeholder="3–16 letters or numbers"></label></div><p class="tag mpnote">${AUTH.priv ? "You’re private on the leaderboards, but everyone in the room can see this name. " : ""}A different name only lasts for this room.</p>`;
+  const mpNameVal = k => $("#" + k + "x").getAttribute("aria-expanded") === "true" ? $("#" + k + "n").value.trim() : "";
+  function mpNameWire(k) {
+    const x = $("#" + k + "x"), w = $("#" + k + "w"), n = $("#" + k + "n"), a = $("#" + k + "a");
+    x.onclick = () => { const on = x.getAttribute("aria-expanded") !== "true"; x.setAttribute("aria-expanded", on); x.textContent = on ? "Use my name" : "Change name"; w.hidden = !on; a.textContent = on ? (n.value.trim() || AUTH.name) : AUTH.name; if (on) n.focus(); };
+    n.oninput = () => { a.textContent = n.value.trim() || AUTH.name; };
+  }
   function mpPage() {
     if (MP && MP.snap) return mpRoom();
     nav.hidden = false;
@@ -673,11 +677,11 @@
     if (NET !== "online") { app.innerHTML = top + '<div class="card"><p>Multiplayer needs a connection to the server. Check you’re online and try again.</p></div>'; return; }
     if (!MPOK) { app.innerHTML = top + '<div class="card"><p>Multiplayer isn’t switched on at the server yet. Ask whoever runs this site to update it.</p></div>'; return; }
     let dur = 180, hp = 1;
-    app.innerHTML = top + `<div class="card"><h2>Join a game</h2><label class="fd">Room code<input id="jc" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="6 digits"></label>${mpNameBox("j")}<button class="btn big" id="jb">Join room</button></div>`
-      + `<div class="card"><h2>Host a game</h2><p class="tag">Everyone answers as many questions as they can before time runs out. The most correct answers wins.</p><div class="chips" id="mpd" role="group" aria-label="Game length">${MPD.map(([s, l]) => `<button class="chip ${s === dur ? "on" : ""}" data-s="${s}">${l}</button>`).join("")}</div><div class="seg big" id="mph"><button class="on" data-h="1"><b>I’ll play too</b><small>You answer questions and compete.</small></button><button data-h="0"><b>Just show the leaderboard</b><small>Run the game and watch the scores.</small></button></div>${mpNameBox("h")}<button class="btn big" id="hb">Create room</button></div>`;
+    app.innerHTML = top + `<div class="card mpf"><h2>Join a game</h2><div class="mps"><label class="fd">Room code<input id="jc" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="6 digits"></label></div><div class="mps">${mpNameBox("j")}</div><button class="btn big" id="jb">Join room</button></div>`
+      + `<div class="card mpf"><h2>Host a game</h2><p class="tag">Everyone answers as many questions as they can before time runs out. The most correct answers wins.</p><div class="mps"><span class="mpl2">1 · Game length</span><div class="chips" id="mpd" role="group" aria-label="Game length">${MPD.map(([s, l]) => `<button class="chip ${s === dur ? "on" : ""}" data-s="${s}">${l}</button>`).join("")}</div></div><div class="mps"><span class="mpl2">2 · Your role</span><div class="mpo" id="mph" role="group" aria-label="Your role"><button class="on" data-h="1"><b>I’ll play too</b><span>Answer questions and compete.</span></button><button data-h="0"><b>Just host</b><span>Watch the live leaderboard.</span></button></div></div><div class="mps"><span class="mpl2">3 · Your name</span>${mpNameBox("h")}</div><button class="btn big" id="hb">Create room</button></div>`;
     mpNameWire("j"); mpNameWire("h");
     $$("#mpd [data-s]").forEach(b => b.onclick = () => { dur = +b.dataset.s; $$("#mpd .chip").forEach(x => x.classList.toggle("on", x === b)); });
-    $$("#mph [data-h]").forEach(b => b.onclick = () => { hp = +b.dataset.h; $$("#mph button").forEach(x => x.classList.toggle("on", x === b)); });
+    $$("#mph [data-h]").forEach(b => b.onclick = () => { hp = +b.dataset.h; $$("#mph button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); });
     const bad = n => n && !MPNAME.test(n) ? "Room names are 3–16 letters, numbers, spaces or underscores." : "";
     $("#hb").onclick = async e => { const b = e.currentTarget, n = mpNameVal("h"); if (bad(n)) return toast(bad(n), true); b.disabled = true; try { mpEnter(await api("/mp", { method: "POST", body: { a: "create", dur, hp, name: n }, timeout: 8000 })); } catch (er) { toast(er.message, true); b.disabled = false; } };
     $("#jb").onclick = async e => { const b = e.currentTarget, n = mpNameVal("j"), code = $("#jc").value.replace(/\D/g, ""); if (code.length !== 6) return toast("Enter the 6-digit room code.", true); if (bad(n)) return toast(bad(n), true); b.disabled = true; try { mpEnter(await api("/mp", { method: "POST", body: { a: "join", code, name: n }, timeout: 8000 })); } catch (er) { toast(er.message, true); b.disabled = false; } };

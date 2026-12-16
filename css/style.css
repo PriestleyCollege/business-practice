@@ -180,3 +180,18 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:600;font-size:.9rem}
 .pod .pb{display:flex;justify-content:center;padding-top:8px;border-radius:10px 10px 0 0;background:var(--hl);color:#14161b;font:800 1.5rem var(--disp)}
 .pod.p1 .pb{height:112px}.pod.p2 .pb{height:80px;opacity:.85}.pod.p3 .pb{height:56px;opacity:.7}
 .seg.big{font:inherit;letter-spacing:normal;font-variant-numeric:normal}
+
+/* multiplayer setup screen */
+.mpf{display:flex;flex-direction:column;gap:18px}.mpf h2{margin:0}.mpf>.tag{margin:-8px 0 0}.mpf .btn.big{margin-top:2px}
+.mps{display:flex;flex-direction:column;gap:9px}.mps .fd{margin:0}
+.mpl2{font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.mpf .chips{gap:8px}
+.mpo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mpo button{text-align:left;display:flex;flex-direction:column;gap:4px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font:inherit;color:inherit;cursor:pointer}
+.mpo button b{font:700 .98rem/1.2 var(--disp)}.mpo button span{font-size:.84rem;line-height:1.35;color:var(--dim);font-weight:400}
+.mpo button.on{border-color:var(--hl);background:color-mix(in srgb,var(--hl) 16%,var(--card));box-shadow:0 0 0 1px var(--hl)}
+@media(max-width:360px){.mpo{grid-template-columns:1fr}}
+.mpnm{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--soft)}
+.mpnm .who{min-width:0}.mpnm .who small{display:block}.mpnm .who b{display:block;font:700 1.08rem/1.25 var(--disp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mpnm .btn{flex:none;padding:9px 15px;font-size:.9rem;margin:0}
+.mpnote{margin:0;font-size:.82rem}
