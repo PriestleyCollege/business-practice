@@ -38,8 +38,13 @@ The site finds the server through `server.json` (`{ "api": "https://<something>.
 4. Put the new address in `server.json` on GitHub, keeping `/api` on the end, and commit. The site updates in a minute or two.
 5. If the browser console says "CORS" or "Access-Control-Allow-Origin" while `/api/ping` works, the site address is not in the server's allowed list. Edit `Environment=ORIGIN=...` in `/etc/systemd/system/business-practice.service` (comma-separated, domain only, no path, e.g. `https://priestleycollege.github.io`), then `sudo systemctl daemon-reload && sudo systemctl restart business-practice`.
 
+
 ## Installing as an app
 Settings has an "Install the app" card. Android/Chrome/Edge show an **Install app** button; iPhone/iPad (Safari) show the "Share → Add to Home Screen" steps, because Apple does not allow a button. This uses `manifest.webmanifest`, `sw.js` and the icon PNGs in the main folder. All of them must be uploaded for the button to appear. The service worker only touches files from the site itself, never calls to the server. If you change the site name or icon, bump `CACHE = "pom-v1"` in `sw.js`.
 
+
 ## PINs
 Accounts use a 5-digit PIN. The server still requires a password of 8+ characters, so the site sends `"bp-pin-" + PIN` (see `pinPw` in `js/app.js`). **Never change that prefix** once accounts exist, or everyone is locked out. Anything that is not exactly 5 digits is sent unchanged, so older accounts with long passwords (and passwords set with the admin `reset-password` command) still log in through "Older account with a longer password?". Sign-up defaults to Private.
+
+## Multiplayer Mode
+Challenges → Multiplayer Mode. Needs the updated `server.js` (it reports `mp: 1` from `/api/ping`; without it the page says multiplayer isn't switched on and everything else still works). Host picks 30 sec, 1, 3, 5, 7 or 10 min, and chooses to play or just show the leaderboard; players join with a 6-digit code and everyone gets the same questions. Names: a room name is optional (3-16 letters/numbers/spaces) and only lasts for that room; the host can remove players. Rooms live only in server memory, no timer runs when there are no rooms, and a quiet room warns after 7 minutes and closes 30 seconds later unless someone presses Keep room open.
